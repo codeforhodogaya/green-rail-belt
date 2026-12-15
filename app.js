@@ -37,50 +37,73 @@ const stations = [
   {name:'横浜',role:'地域ノード候補',description:'横浜駅周辺で、沿線の他地域から来る人が立ち寄れる交流の場や既存の活動を調べる。',question:'他の地域へ向かう人の入口となれるか。'},
   {name:'関内',role:'起点ノード',description:'GREEN RAIL BELTの起点。関内周辺の既存の居場所を発見し、地域を訪れる人とそこで活動する人をつなぐ可能性を調べる。',question:'地域活動の情報を他の沿線ノードに共有できるか。'}
 ];
-const networkPlaces = [
-  {
-    "station": "小机",
-    "place": "小机エリアのコミュニティカフェ（掲載調整中）",
-    "status": "provisional",
-    "consent": "pending"
-  },
-  {
-    "station": "中山",
-    "place": "中山エリアのコミュニティカフェ（掲載調整中）",
-    "status": "provisional",
-    "consent": "pending"
-  },
-  {
-    "station": "十日市場",
-    "place": "十日市場エリアのコミュニティカフェ（掲載調整中）",
-    "status": "provisional",
-    "consent": "pending"
-  }
-];
 const stationBasics = {"橋本": {"area": "神奈川県相模原市緑区", "lines": "JR横浜線・相模線、京王相模原線、リニア（神奈川県駅・建設中）", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.keio.co.jp/train/station/ko45_hashimoto/"]]}, "町田": {"area": "東京都町田市", "lines": "JR横浜線、小田急小田原線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.odakyu.jp/station/machida/"]]}, "長津田": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、東急田園都市線・こどもの国線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/nagatsuta/station/"]]}, "十日市場": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "中山": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、横浜市営地下鉄グリーンライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}, "小机": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "新横浜": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線・東海道新幹線、横浜市営地下鉄ブルーライン、東急新横浜線・相鉄新横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/shin-yokohama/station/"]]}, "横浜": {"area": "神奈川県横浜市西区", "lines": "JR各線、東急東横線、京急本線、相鉄本線、横浜市営地下鉄ブルーライン、みなとみらい線", "sources": [["JR東日本・駅情報", "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"], ["JR東日本・路線案内", "https://www.jreast.co.jp/estation/stations/1638.html"], ["東急・乗換路線案内", "https://www.tokyu.co.jp/area/yokohama/station/"]]}, "関内": {"area": "神奈川県横浜市中区", "lines": "JR根岸線、横浜市営地下鉄ブルーライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}};
 const cafeDetails = {
-  "十日市場": {
-    "name": "十日市場エリアのコミュニティカフェ（掲載調整中）",
-    "operator": "",
-    "address": "",
-    "intro": "店舗情報は運営者の承諾後に掲載します。地図の印はエリアを示し、店舗の所在地とは異なります。",
-    "sources": []
+  yorimichi: {
+    name:'コミュニティカフェより道', area:'橋本駅', stations:[0],
+    address:'相模原市緑区元橋本町2-33', hours:'火曜 13:30〜16:00',
+    intro:'元橋本町で火曜日に開かれる、世代や属性を超えて交流できる居場所です。',
+    sources:[['相模原市社会福祉協議会・橋本地区','https://www.sagamihara-shakyo.or.jp/hashimoto/']]
   },
-  "中山": {
-    "name": "中山エリアのコミュニティカフェ（掲載調整中）",
-    "address": "",
-    "intro": "店舗情報は運営者の承諾後に掲載します。地図の印はエリアを示し、店舗の所在地とは異なります。",
-    "sources": [],
-    "operator": ""
+  makiba: {
+    name:'まきばカフェ', area:'橋本駅', stations:[0],
+    address:'相模原市中央区小山3-31-3',
+    intro:'赤ちゃんから高齢の方までくつろげる、小山のカフェです。橋本駅からの送迎も相談できます。',
+    sources:[['まきばカフェの案内','https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7/']]
   },
-  "小机": {
-    "name": "小机エリアのコミュニティカフェ（掲載調整中）",
-    "operator": "",
-    "address": "",
-    "intro": "店舗情報は運営者の承諾後に掲載します。地図の印はエリアを示し、店舗の所在地とは異なります。",
-    "sources": []
+  hidamari: {
+    name:'陽だまりカフェ', area:'町田方面', stations:[1],
+    address:'町田市成瀬台3-8-1', hours:'月〜金曜 9:00〜17:00',
+    intro:'町田市成瀬台で多世代が交流するコミュニティカフェです。「きんじょの本棚」があります。',
+    sources:[['成瀬台・陽だまりカフェの案内','https://www.narusedai1234.com/shop/陽だまりカフェ/']]
+  },
+  minami: {
+    name:'カフェ みなみ', area:'長津田駅', stations:[2],
+    address:'横浜市緑区長津田町3016-1', hours:'月〜金曜 10:00〜15:00、日曜 10:00〜12:00',
+    intro:'長津田駅から徒歩13分。南長津田団地で、100円の飲み物を楽しみながら世代を超えて交流できる場です。',
+    sources:[['みどりいっぽ・カフェ みなみ','https://www.midori-ippo.com/tenpo/tenpo-1153/']]
+  },
+  tama: {
+    name:'TamaCafe', area:'中山駅', stations:[4],
+    address:'横浜市緑区台村町186 1階',
+    intro:'中山駅から徒歩4分。かつての寿司店「玉寿司」から一文字を受け継ぎ、2023年からは曜日ごとに異なるカフェが店をシェアしています。',
+    sources:[
+      ['TamaCafe・アクセス','https://tamacafe-nakayama.jimdofree.com/access/'],
+      ['紹介文の出典','https://tama-cafe-nakayama.jimdofree.com/']
+    ]
+  },
+  lemon: {
+    name:'多世代交流カフェ レモンの庭', area:'中山駅', stations:[4],
+    address:'横浜市緑区中山5-4-7',
+    intro:'中山駅から徒歩9分。赤ちゃんも障がいのある子もふらっと立ち寄れる、多世代の居場所です。',
+    sources:[['レモンの庭の案内','https://flatgarden-yokohama.com/lemongarden/']]
+  },
+  kiricafe: {
+    name:'ぷらっとkiricafe', area:'霧が丘', stations:[3,4],
+    address:'横浜市緑区霧が丘3-26-1 霧が丘グリーンタウン商店街 205号室',
+    operator:'NPO法人霧が丘ぷらっとほーむ', hours:'月・火・木・金曜 9:30〜16:00、土曜 7:00〜9:00',
+    intro:'2023年1月に霧が丘グリーンタウン内にオープンした地域コミュニティカフェです。世代や国籍を超えて人が集います。',
+    sources:[['霧が丘ぷらっとほーむ・カフェの案内','https://kirigaokaplatform.com/cafe/']]
+  },
+  nostalgia: {
+    name:'町カフェ城郷ノスタルジア', area:'小机駅', stations:[5],
+    address:'横浜市港北区鳥山町1013', operator:'一般社団法人 居場所づくり濱なかま',
+    intro:'2024年1月にオープンした町カフェです。シニアサロン「とりやまの郷」を運営し、地域の団体と一緒にイベントを開いています。',
+    sources:[
+      ['横浜市港北区の案内','https://www.city.yokohama.lg.jp/kohoku/kusei/kohoku-press/20221130_jonof.html'],
+      ['紹介文・所在地の出典','https://machi-ful.net/archives/group/87']
+    ]
   }
 };
+function cafesAt(index) {
+  return Object.keys(cafeDetails).filter(id=>cafeDetails[id].stations.includes(index));
+}
+function cafeLines(cafe) {
+  return cafe.stations.map(index=>stationLines(stations[index].name)).join(' ／ ');
+}
+function cafeLabel(cafe) {
+  return cafe.stations.length>1 ? cafe.area+'の'+cafe.name : cafe.name;
+}
 const $ = (id) => document.getElementById(id);
 const conceptButtons = Array.from(document.querySelectorAll('[data-concept]'));
 const stationButtons = Array.from(document.querySelectorAll('[data-station]'));
@@ -95,30 +118,49 @@ const mapSpecial = {
 };
 function renderMapSelection(key) {
   const point=mapPoints.find(node=>node.dataset.mapNode===key); if(!point) return;
-  const isCafe=key.startsWith('cafe-');
-  const index=isCafe?Number(key.slice(5)):key.startsWith('station-')?Number(key.slice(8)):null;
-  const station=index!==null?stations[index]:null;
-  const data=station?{
-    name:station.name,
-    code:'NODE '+String(index+1).padStart(2,'0')+' / '+(index===0?'HUB構想':index===4?'実証候補':index===8?'起点':'地域ノード候補'),
-    description:index===0?'宇宙つながり共同体と地域ネットワークが交差するHUB・接点候補。':index===4?'周辺の生活圏にある居場所をつなぐ小規模実証の候補。':station.description,
-    color:'#207254',href:'#route',link:'駅の詳細を見る'
-  }:mapSpecial[key];
+  const cafe=key.startsWith('cafe-')?cafeDetails[key.slice(5)]:null;
+  const index=key.startsWith('station-')?Number(key.slice(8)):null;
+  const station=stations[index];
+  let data=mapSpecial[key];
+  if(cafe){
+    const areaOnly=point.classList.contains('map-cafe-area');
+    data={
+      name:cafe.name, code:areaOnly?stations[cafe.stations[0]].name+'駅エリア':cafe.area,
+      description:cafe.intro+(areaOnly?' 地図は店舗の位置ではなく駅エリアを示しています。':''),
+      color:'#ce752c',href:'#cafe-detail',link:'カフェの詳細を見る'
+    };
+  }else if(station){
+    const names=cafesAt(index).map(id=>cafeLabel(cafeDetails[id]));
+    const description=index===0?'宇宙つながり共同体と地域ネットワークが交差するHUB・接点候補。':index===4?'周辺の生活圏にある居場所をつなぐ小規模実証の候補。':station.description;
+    data={
+      name:station.name,
+      code:'NODE '+String(index+1).padStart(2,'0')+' / '+(index===0?'HUB構想':index===4?'実証候補':index===8?'起点':'地域ノード候補'),
+      description:description+(names.length?' '+names.join('、')+'を紹介しています。':''),
+      color:'#207254',href:'#route',link:'駅の詳細を見る'
+    };
+  }
   if(!data) return;
-  if(isCafe){data.name=cafeDetails[station.name].name;data.code='NODE '+String(index+1).padStart(2,'0')+' / '+station.name;data.description=cafeDetails[station.name].intro;data.color='#ce752c';data.href='#cafe-detail';data.link='カフェの詳細を見る';}
   mapPoints.forEach(node=>node.setAttribute('aria-pressed',String(node===point)));
   const area=$('map-area');area.setAttribute('transform','translate('+point.dataset.x+' '+point.dataset.y+')');area.style.color=data.color;
-  $('map-lines').hidden=!station;
-  $('map-lines').textContent=station?stationLines(station.name):'';
+  $('map-lines').hidden=!station&&!cafe;
+  $('map-lines').textContent=cafe?cafeLines(cafe):station?stationLines(station.name):'';
   $('map-selection-name').textContent=data.name;
   $('map-selection-code').textContent=data.code;
-  const place=station&&networkPlaces.find(place=>place.station===station.name);
-  $('map-selection-description').textContent=data.description+(place&&!isCafe?' 先行仮登録：'+place.place+'。':'');
+  $('map-selection-description').textContent=data.description;
   const link=$('map-selection-link');link.hidden=!data.href;
   if(data.href){link.setAttribute('href',data.href);link.textContent=data.link;}
 }
 function selectMapPoint(key){
-  if(key.startsWith('cafe-')){selectStation(Number(key.slice(5)),false);renderMapSelection(key);$('cafe-detail').scrollIntoView({behavior:'instant',block:'start'});return;}
+  if(key.startsWith('cafe-')){
+    const id=key.slice(5);
+    const indices=cafeDetails[id].stations;
+    const current=stationButtons.findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
+    selectStation(indices.includes(current)?current:indices[0],false,id);
+    renderMapSelection(key);
+    $('cafe-detail').focus({preventScroll:true});
+    $('cafe-detail').scrollIntoView({behavior:'instant',block:'start'});
+    return;
+  }
   if(key.startsWith('station-')){
     const index=Number(key.slice(8));
     selectStation(index,false);
@@ -148,17 +190,49 @@ function selectConcept(key,syncMap=true) {
   if(syncMap&&key==='hub'){selectStation(0,false);renderMapSelection('station-0');}
 }
 function renderSources(id,sources){const box=$(id);box.replaceChildren();sources.forEach(([label,url])=>{const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);});}
-function renderStationFacts(name){const info=stationBasics[name];$('station-area').textContent=info.area;$('station-lines').textContent=info.lines;renderSources('station-sources',info.sources);const cafe=cafeDetails[name];$('cafe-detail').hidden=!cafe;if(cafe){$('cafe-lines').textContent=stationLines(name);$('cafe-address').parentElement.hidden=!cafe.address;$('cafe-sources').hidden=!cafe.sources.length;$('cafe-name').textContent=cafe.name;$('cafe-intro').textContent=cafe.intro;$('cafe-address').textContent=cafe.address;$('cafe-operator-row').hidden=!cafe.operator;$('cafe-operator').textContent=cafe.operator||'';renderSources('cafe-sources',cafe.sources);}}
-function selectStation(index,syncMap=true) {
+function renderStationFacts(name) {
+  const info=stationBasics[name];
+  $('station-area').textContent=info.area;
+  $('station-lines').textContent=info.lines;
+  renderSources('station-sources',info.sources);
+}
+
+function renderCafe(id) {
+  const cafe=cafeDetails[id];
+  $('cafe-detail').hidden=!cafe;
+  if(!cafe) return;
+  $('cafe-area').textContent=cafe.area;
+  $('cafe-lines').textContent=cafeLines(cafe);
+  $('cafe-name').textContent=cafe.name;
+  $('cafe-intro').textContent=cafe.intro;
+  $('cafe-address').textContent=cafe.address;
+  $('cafe-hours-row').hidden=!cafe.hours;
+  $('cafe-hours').textContent=cafe.hours||'';
+  $('cafe-operator-row').hidden=!cafe.operator;
+  $('cafe-operator').textContent=cafe.operator||'';
+  renderSources('cafe-sources',cafe.sources);
+}
+
+function selectStation(index,syncMap=true,cafeId) {
   const item=stations[index]; if (!item) return;
   stationButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.station)===index)));
   $('station-code').textContent='NODE '+String(index+1).padStart(2,'0');
   $('station-name').textContent=item.name;renderStationFacts(item.name);
   $('station-role').textContent=item.role;
   $('station-description').textContent=item.description;
-  const place=networkPlaces.find(place=>place.station===item.name);
-  $('station-place').hidden=!place;
-  $('station-place').textContent=place?'先行仮登録：'+place.place:'';
+  const ids=cafesAt(index);
+  const places=$('station-place');
+  places.hidden=!ids.length;
+  places.replaceChildren();
+  ids.forEach(id=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='cafe-link';
+    button.textContent=cafeLabel(cafeDetails[id]);
+    button.addEventListener('click',()=>selectMapPoint('cafe-'+id));
+    places.append(button);
+  });
+  renderCafe(cafeId||ids[0]);
   $('station-question').textContent='検証の問い：'+item.question;
   $('hub-link').hidden=item.name!=='橋本';
   if(syncMap)renderMapSelection('station-'+index);
@@ -182,19 +256,19 @@ stationButtons.forEach(btn=>{
   $('transfer-list').append(card);
   btn.addEventListener('click',()=>selectStation(index));
 });
-document.querySelectorAll('.network-places li').forEach(item=>{
-  const place=networkPlaces.find(p=>item.textContent.startsWith(p.station));
-  if(place){
-    const lines=document.createElement('span');
-    lines.className='place-lines';
-    lines.textContent=stationLines(place.station);
-    item.append(lines);
-  }
+document.querySelectorAll('.network-places [data-cafe]').forEach(button=>{
+  const id=button.dataset.cafe;
+  const lines=document.createElement('span');
+  lines.className='place-lines';
+  lines.textContent=cafeLines(cafeDetails[id]);
+  button.after(lines);
+  button.addEventListener('click',()=>selectMapPoint('cafe-'+id));
 });
 mapPoints.forEach(point=>{
-  const match=point.dataset.mapNode.match(/^(?:station|cafe)-(\d+)$/);
-  if(match){
-    const lines=stationLines(stations[Number(match[1])].name);
+  const key=point.dataset.mapNode;
+  const cafe=key.startsWith('cafe-')?cafeDetails[key.slice(5)]:null;
+  if(cafe||key.startsWith('station-')){
+    const lines=cafe?cafeLines(cafe):stationLines(stations[Number(key.slice(8))].name);
     point.querySelector('title').textContent+='｜'+lines;
     point.setAttribute('aria-label',point.getAttribute('aria-label')+'。'+lines);
   }
