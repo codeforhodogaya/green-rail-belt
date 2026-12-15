@@ -16,18 +16,22 @@ GREEN RAIL BELT は沿線の既存のサードプレイスを独自に調べ、�
 
 | 駅・エリア | 店名と住所の出典 | 地図の表示 |
 | --- | --- | --- |
-| 橋本駅 | [コミュニティカフェより道](https://www.sagamihara-shakyo.or.jp/hashimoto/) | 駅エリア |
-| 橋本駅 | [まきばカフェ](https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7/) | 駅エリア |
-| 町田方面 | [陽だまりカフェ](https://www.narusedai1234.com/shop/陽だまりカフェ/) | 駅エリア |
-| 長津田駅 | [カフェ みなみ](https://www.midori-ippo.com/tenpo/tenpo-1153/)（みどりいっぽ） | 駅エリア |
+| 橋本駅 | [コミュニティカフェより道](https://www.sagamihara-shakyo.or.jp/hashimoto/) | 店舗位置 |
+| 橋本駅 | [まきばカフェ](https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7/) | 店舗位置 |
+| 町田方面 | [陽だまりカフェ](https://www.narusedai1234.com/shop/陽だまりカフェ/) | 店舗位置 |
+| 長津田駅 | [カフェ みなみ](https://www.midori-ippo.com/tenpo/tenpo-1153/)（みどりいっぽ） | 店舗位置 |
 | 霧が丘（十日市場・中山） | [ぷらっとkiricafe](https://kirigaokaplatform.com/cafe/) | 店舗位置 |
 | 中山駅 | [TamaCafe](https://tamacafe-nakayama.jimdofree.com/access/) | 店舗位置 |
-| 中山駅 | [多世代交流カフェ レモンの庭](https://flatgarden-yokohama.com/lemongarden/) | 駅エリア |
+| 中山駅 | [多世代交流カフェ レモンの庭](https://flatgarden-yokohama.com/lemongarden/) | 店舗位置 |
 | 小机駅 | [町カフェ城郷ノスタルジア](https://www.city.yokohama.lg.jp/kohoku/kusei/kohoku-press/20221130_jonof.html) | 店舗位置 |
 
-橙色の塗りつぶしは店舗位置です。上記第12版の dist/map-coordinates.json と付属の概略地図v2（2026年12月4日）に記録された、住所と照合済みの Google マップ施設ピンの座標を使っています。
+橙色の丸は8店の店舗位置です。より道、まきばカフェ、陽だまりカフェ、カフェ みなみ、レモンの庭の座標は2026年12月15日の殿承認済み指定値です。残る3店は第12版の dist/map-coordinates.json の座標を維持しています。
 
-白抜きの丸と破線は、店舗座標が確認できていないカフェと関連駅の対応を示します。これらの緯度・経度は null とし、選択時には駅を中心に表示します。ラベルの位置や破線から店舗の方角・距離は読み取れません。
+## お知らせ
+
+ジェット・アローン（OpenAI dot）が週1回、各拠点の公式情報の更新を検知し、みぜが裏取りします。殿の承認後にGitHubへ反映します。自動更新は行いません。
+
+news.json に location（cafeDetails の店名、KANAGAWA Space Village、またはサイト更新）、date（YYYY-MM-DD）、title、body、sourceUrl（HTTP/HTTPS）を記入します。category と sourceName は任意です。個別情報は公式出典を確認したものだけを掲載します。出典URLのない項目は表示されません。表示順は日付の降順、同日はファイル順です。
 
 ## カフェ情報の更新
 

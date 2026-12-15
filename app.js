@@ -123,10 +123,9 @@ function renderMapSelection(key) {
   const station=stations[index];
   let data=mapSpecial[key];
   if(cafe){
-    const areaOnly=point.classList.contains('map-cafe-area');
     data={
-      name:cafe.name, code:areaOnly?stations[cafe.stations[0]].name+'駅エリア':cafe.area,
-      description:cafe.intro+(areaOnly?' 地図は店舗の位置ではなく駅エリアを示しています。':''),
+      name:cafe.name, code:cafe.area,
+      description:cafe.intro,
       color:'#ce752c',href:'#cafe-detail',link:'カフェの詳細を見る'
     };
   }else if(station){
@@ -286,3 +285,55 @@ $('hub-link').addEventListener('click',()=>{
 });
 selectConcept('belt');
 selectStation(4);
+
+async function loadNews(){
+  const filter=$('news-filter');
+  const list=$('news-list');
+  const locations=['サイト更新','KANAGAWA Space Village',...Object.values(cafeDetails).map(cafe=>cafe.name)];
+  for(const name of locations) filter.add(new Option(name,name));
+
+  function isPublishable(item){
+    if(!locations.includes(item?.location)) return false;
+    if(!['title','body','date','sourceUrl'].every(key=>typeof item[key]==='string' && item[key].trim())) return false;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return false;
+    try {
+      return ['https:','http:'].includes(new URL(item.sourceUrl).protocol)
+        && new Date(item.date).toISOString().slice(0,10)===item.date;
+    } catch { return false; }
+  }
+
+  function render(items){
+    list.replaceChildren();
+    for(const item of items){
+      if(filter.value && item.location!==filter.value) continue;
+      const article=document.createElement('article');
+      const time=document.createElement('time');
+      time.dateTime=item.date;
+      time.textContent=item.date;
+      const meta=document.createElement('div');
+      meta.append(time,'　',item.location,item.category?' ｜ '+item.category:'');
+      const title=document.createElement('h3');
+      title.textContent=item.title;
+      const body=document.createElement('p');
+      body.textContent=item.body;
+      const link=document.createElement('a');
+      link.href=item.sourceUrl;
+      link.textContent='出典：'+(item.sourceName || new URL(item.sourceUrl).hostname);
+      article.append(meta,title,body,link);
+      list.append(article);
+    }
+    if(!list.childElementCount) list.textContent='現在、この拠点のお知らせはありません。';
+  }
+
+  try {
+    const response=await fetch('news.json');
+    if(!response.ok) throw new Error(response.status);
+    const items=(await response.json()).filter(isPublishable).sort((a,b)=>b.date.localeCompare(a.date));
+    filter.addEventListener('change',()=>render(items));
+    render(items);
+  } catch {
+    filter.disabled=true;
+    list.textContent='お知らせを読み込めませんでした。時間をおいて再度お試しください。';
+  }
+}
+loadNews();
