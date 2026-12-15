@@ -57,7 +57,7 @@ const networkPlaces = [
     "consent": "pending"
   }
 ];
-const stationBasics = {"橋本": {"area": "神奈川県相模原市緑区", "lines": "JR横浜線・相模線／京王相模原線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.keio.co.jp/train/station/ko45_hashimoto/"]]}, "町田": {"area": "東京都町田市", "lines": "JR横浜線／小田急小田原線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.odakyu.jp/station/machida/"]]}, "長津田": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線／東急田園都市線・こどもの国線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/nagatsuta/station/"]]}, "十日市場": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "中山": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線／横浜市営地下鉄グリーンライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}, "小机": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "新横浜": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線・東海道新幹線／東急新横浜線・相鉄新横浜線／横浜市営地下鉄ブルーライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/shin-yokohama/station/"]]}, "横浜": {"area": "神奈川県横浜市西区", "lines": "JR東海道線・横須賀線・京浜東北・根岸線・湘南新宿ライン・横浜線（直通）／東急東横線・みなとみらい線・京急本線・相鉄本線／横浜市営地下鉄ブルーライン", "sources": [["JR東日本・駅情報", "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"], ["JR東日本・路線案内", "https://www.jreast.co.jp/estation/stations/1638.html"], ["東急・乗換路線案内", "https://www.tokyu.co.jp/area/yokohama/station/"]]}, "関内": {"area": "神奈川県横浜市中区", "lines": "JR根岸線（京浜東北・根岸線）／横浜市営地下鉄ブルーライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}};
+const stationBasics = {"橋本": {"area": "神奈川県相模原市緑区", "lines": "JR横浜線・相模線、京王相模原線、リニア（神奈川県駅・建設中）", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.keio.co.jp/train/station/ko45_hashimoto/"]]}, "町田": {"area": "東京都町田市", "lines": "JR横浜線、小田急小田原線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.odakyu.jp/station/machida/"]]}, "長津田": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、東急田園都市線・こどもの国線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/nagatsuta/station/"]]}, "十日市場": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "中山": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、横浜市営地下鉄グリーンライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}, "小机": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "新横浜": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線・東海道新幹線、横浜市営地下鉄ブルーライン、東急新横浜線・相鉄新横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/shin-yokohama/station/"]]}, "横浜": {"area": "神奈川県横浜市西区", "lines": "JR各線、東急東横線、京急本線、相鉄本線、横浜市営地下鉄ブルーライン、みなとみらい線", "sources": [["JR東日本・駅情報", "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"], ["JR東日本・路線案内", "https://www.jreast.co.jp/estation/stations/1638.html"], ["東急・乗換路線案内", "https://www.tokyu.co.jp/area/yokohama/station/"]]}, "関内": {"area": "神奈川県横浜市中区", "lines": "JR根岸線、横浜市営地下鉄ブルーライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}};
 const cafeDetails = {
   "十日市場": {
     "name": "十日市場エリアのコミュニティカフェ（掲載調整中）",
@@ -108,6 +108,8 @@ function renderMapSelection(key) {
   if(isCafe){data.name=cafeDetails[station.name].name;data.code='NODE '+String(index+1).padStart(2,'0')+' / '+station.name;data.description=cafeDetails[station.name].intro;data.color='#ce752c';data.href='#cafe-detail';data.link='カフェの詳細を見る';}
   mapPoints.forEach(node=>node.setAttribute('aria-pressed',String(node===point)));
   const area=$('map-area');area.setAttribute('transform','translate('+point.dataset.x+' '+point.dataset.y+')');area.style.color=data.color;
+  $('map-lines').hidden=!station;
+  $('map-lines').textContent=station?stationLines(station.name):'';
   $('map-selection-name').textContent=data.name;
   $('map-selection-code').textContent=data.code;
   const place=station&&networkPlaces.find(place=>place.station===station.name);
@@ -146,7 +148,7 @@ function selectConcept(key,syncMap=true) {
   if(syncMap&&key==='hub'){selectStation(0,false);renderMapSelection('station-0');}
 }
 function renderSources(id,sources){const box=$(id);box.replaceChildren();sources.forEach(([label,url])=>{const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);});}
-function renderStationFacts(name){const info=stationBasics[name];$('station-area').textContent=info.area;$('station-lines').textContent=info.lines;renderSources('station-sources',info.sources);const cafe=cafeDetails[name];$('cafe-detail').hidden=!cafe;if(cafe){$('cafe-address').parentElement.hidden=!cafe.address;$('cafe-sources').hidden=!cafe.sources.length;$('cafe-name').textContent=cafe.name;$('cafe-intro').textContent=cafe.intro;$('cafe-address').textContent=cafe.address;$('cafe-operator-row').hidden=!cafe.operator;$('cafe-operator').textContent=cafe.operator||'';renderSources('cafe-sources',cafe.sources);}}
+function renderStationFacts(name){const info=stationBasics[name];$('station-area').textContent=info.area;$('station-lines').textContent=info.lines;renderSources('station-sources',info.sources);const cafe=cafeDetails[name];$('cafe-detail').hidden=!cafe;if(cafe){$('cafe-lines').textContent=stationLines(name);$('cafe-address').parentElement.hidden=!cafe.address;$('cafe-sources').hidden=!cafe.sources.length;$('cafe-name').textContent=cafe.name;$('cafe-intro').textContent=cafe.intro;$('cafe-address').textContent=cafe.address;$('cafe-operator-row').hidden=!cafe.operator;$('cafe-operator').textContent=cafe.operator||'';renderSources('cafe-sources',cafe.sources);}}
 function selectStation(index,syncMap=true) {
   const item=stations[index]; if (!item) return;
   stationButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.station)===index)));
@@ -162,8 +164,40 @@ function selectStation(index,syncMap=true) {
   if(syncMap)renderMapSelection('station-'+index);
 }
 conceptButtons.forEach(btn=>btn.addEventListener('click',()=>selectConcept(btn.dataset.concept)));
-stationButtons.forEach(btn=>btn.addEventListener('click',()=>selectStation(Number(btn.dataset.station))));
+function stationLines(name) {
+  return name+'駅の路線・乗り換え：'+stationBasics[name].lines;
+}
+stationButtons.forEach(btn=>{
+  const index=Number(btn.dataset.station);
+  const {name}=stations[index];
+  btn.title=stationLines(name);
+  const card=document.createElement('div');
+  const heading=document.createElement('dt');
+  const lines=document.createElement('dd');
+  heading.textContent=name+'駅';
+  lines.textContent=stationBasics[name].lines;
+  lines.id='lines-'+index;
+  btn.setAttribute('aria-describedby',lines.id);
+  card.append(heading,lines);
+  $('transfer-list').append(card);
+  btn.addEventListener('click',()=>selectStation(index));
+});
+document.querySelectorAll('.network-places li').forEach(item=>{
+  const place=networkPlaces.find(p=>item.textContent.startsWith(p.station));
+  if(place){
+    const lines=document.createElement('span');
+    lines.className='place-lines';
+    lines.textContent=stationLines(place.station);
+    item.append(lines);
+  }
+});
 mapPoints.forEach(point=>{
+  const match=point.dataset.mapNode.match(/^(?:station|cafe)-(\d+)$/);
+  if(match){
+    const lines=stationLines(stations[Number(match[1])].name);
+    point.querySelector('title').textContent+='｜'+lines;
+    point.setAttribute('aria-label',point.getAttribute('aria-label')+'。'+lines);
+  }
   point.addEventListener('click',()=>selectMapPoint(point.dataset.mapNode));
   point.addEventListener('keydown',event=>{
     if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapPoint(point.dataset.mapNode);}

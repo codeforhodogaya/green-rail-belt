@@ -76,3 +76,9 @@
 html{scroll-behavior:auto}.geo-scroll{scroll-behavior:auto}.map-point .map-dot{animation:none}.map-point[aria-pressed=true] .map-dot{animation:geo-pulse 1.8s ease-in-out infinite}@keyframes geo-pulse{50%{opacity:.45}}
 
 .cafe-connector{pointer-events:none}@media(prefers-reduced-motion:reduce){.map-point[aria-pressed=true] .map-dot{animation:none}}
+
+#transfer-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px}
+#transfer-list div{background:#f1f6f3;border-radius:8px;padding:12px 14px}
+#transfer-list dt{font-weight:750;color:#246346}
+#transfer-list dd,.place-lines{display:block;margin:4px 0 0;font-size:.9rem;line-height:1.65;color:#355447;overflow-wrap:anywhere}
+@media(max-width:760px){#transfer-list{grid-template-columns:1fr;gap:6px}}
