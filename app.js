@@ -38,8 +38,9 @@ const stations = [
   {name:'横浜',role:'地域ノード候補',description:'横浜駅周辺で、沿線の他地域から来る人が立ち寄れる交流の場や既存の活動を調べる。',question:'他の地域へ向かう人の入口となれるか。'},
   {name:'関内',role:'起点ノード',description:'GREEN RAIL BELTの起点。関内周辺の既存の居場所を発見し、地域を訪れる人とそこで活動する人をつなぐ可能性を調べる。',question:'地域活動の情報を他の沿線ノードに共有できるか。'}
 ];
+const linearStation={name:'神奈川県駅',line:'リニア中央新幹線',status:'建設中'};
 const stationBasics = {
-  橋本: {"area": "神奈川県相模原市緑区", "lines": "JR横浜線・相模線、京王相模原線。建設中（乗換不可）：リニア中央新幹線「神奈川県駅（仮称）」", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.keio.co.jp/train/station/ko45_hashimoto/"]]},
+  橋本: {"area": "神奈川県相模原市緑区", "lines": `JR横浜線・相模線、京王相模原線。${linearStation.status}（乗換不可）：${linearStation.line}「${linearStation.name}（仮称）」`, construction:linearStation, "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.keio.co.jp/train/station/ko45_hashimoto/"]]},
   町田: {"area": "東京都町田市", "lines": "JR横浜線、小田急小田原線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.odakyu.jp/station/machida/"]]},
   長津田: {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、東急田園都市線・こどもの国線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/nagatsuta/station/"]]},
   十日市場: {"area": "神奈川県横浜市緑区", "lines": "JR横浜線（他路線への乗り換えなし）", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]},
@@ -280,6 +281,33 @@ function selectStation(index,syncMap=true,cafeId) {
   if(syncMap)renderMapSelection('station-'+index);
 }
 conceptButtons.forEach(btn=>btn.addEventListener('click',()=>selectConcept(btn.dataset.concept)));
+// 駅詳細と同じ路線情報から、横浜線本線と直通の注記を除いて改行する。
+function mapTransferRows(name){
+  const {lines,construction}=stationBasics[name];
+  const [service]=lines.split('。');
+  const rows=service.replace(/（[^）]*）/g,'')
+    .replace(/^JR横浜線・/,'JR').replace(/^JR横浜線、?/,'')
+    .split('、').filter(Boolean)
+    .flatMap(group=>group.split(/・(?=京浜東北線|湘南新宿ライン|相鉄新横浜線)/))
+    .flatMap(group=>group.replace('横浜市営地下鉄','横浜市営地下鉄\n').split('\n'));
+  if(construction){
+    rows.push(`${construction.name}（${construction.line}・${construction.status}）`);
+  }
+  return rows;
+}
+
+function addMapTransfers(point,name){
+  const label=point.querySelector('.geo-label');
+  mapTransferRows(name).forEach((row,index)=>{
+    const text=document.createElementNS(label.namespaceURI,'text');
+    text.setAttribute('class','geo-label map-transfer');
+    text.setAttribute('x',label.getAttribute('x'));
+    text.setAttribute('y',Number(label.getAttribute('y'))+24*(index+1));
+    text.textContent=row;
+    point.append(text);
+  });
+}
+
 function stationLines(name) {
   return name+'駅の路線・乗り換え：'+stationBasics[name].lines;
 }
@@ -310,7 +338,9 @@ mapPoints.forEach(point=>{
   const key=point.dataset.mapNode;
   const cafe=key.startsWith('cafe-')?cafeDetails[key.slice(5)]:null;
   if(cafe||key.startsWith('station-')){
-    const lines=cafe?cafeLines(cafe):stationLines(stations[Number(key.slice(8))].name);
+    const name=cafe?null:stations[Number(key.slice(8))].name;
+    const lines=cafe?cafeLines(cafe):stationLines(name);
+    if(!cafe) addMapTransfers(point,name);
     point.querySelector('title').textContent+='｜'+lines;
     point.setAttribute('aria-label',point.getAttribute('aria-label')+'。'+lines);
   }
