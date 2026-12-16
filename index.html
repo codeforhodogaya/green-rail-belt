@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102f2a">
-  <meta name="description" content="GREEN RAIL BELT — 沿線の居場所をどう知り、訪れるか。橋本から関内までの沿線を対象に、宇宙と地域の接点を考える構想です。">
-  <title>GREEN RAIL BELT | 構想探索サイト</title>
+  <meta name="description" content="橋本から関内まで、JR横浜線・根岸線沿いの居場所を探せます。9駅と8つのサードプレイスを地図で紹介。各施設の活動、住所、行き方や最新のお知らせを掲載しています。">
+  <title>GREEN RAIL BELT | 橋本から関内までの9駅と沿線の居場所</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23102f2a%27/%3E%3Cpath stroke=%27%23b8f477%27 stroke-width=%273%27 d=%27M6 10h20M6 16h16M6 22h12%27/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=places-2">
-  <script src="app.js?v=places-2" defer></script>
+  <link rel="stylesheet" href="style.css?v=guide-2">
+  <script src="app.js?v=guide-2" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">本文へ</a>
@@ -16,146 +16,249 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#top" aria-label="GREEN RAIL BELT トップ"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>GREEN RAIL <b>BELT</b></span></a>
       <nav aria-label="ページ内メニュー">
+        <a href="#interactive-map">沿線マップ</a>
         <a href="#news">お知らせ</a>
-        <a href="#story">宇宙つながり共同体</a>
-        <a href="#route">9駅を探索</a>
+        <a href="#places">施設一覧</a>
       </nav>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="pill-dot"></span> SPACE × COMMUNITY / REGIONAL NETWORK</p>
-          <h1 id="hero-title">GREEN <br>RAIL <span>BELT.</span></h1>
-          <p class="hero-subtitle">沿線の居場所をどう見つける？</p>
-          <p class="hero-description">いつもの居場所で、ほかの場所の活動や利用条件が分かれば、訪れるきっかけになるでしょうか。GREEN RAIL BELTは、橋本から関内までのJR横浜線・根岸線沿線の9駅を軸に、地域のサードプレイスとそこで活動する人をつなぐ構想です。</p>
+      <div class="wrap hero-copy">
+        <div>
+          <p class="line-name">JR横浜線・根岸線　橋本〜関内</p>
+          <h1 id="hero-title">沿線の居場所を、<br><span>どう見つける？</span></h1>
+        </div>
+        <div>
+          <p>自宅でも職場や学校でもない、気軽に立ち寄れる居場所を「サードプレイス」と呼びます。GREEN RAIL BELTでは、橋本から関内までの9駅と、沿線の8つの居場所を紹介します。</p>
           <div class="hero-actions">
-            <a class="primary" href="#story">つながりを探索する</a>
-            <a class="secondary" href="#route">9駅を見る</a>
+            <a href="#interactive-map">地図で探す</a>
+            <a href="#places">施設一覧を見る</a>
           </div>
-        </div>
-        <div id="interactive-map" class="hero-visual" aria-label="9駅と8つのサードプレイスの探索マップ">
-          <div class="map-header"><h2>INTERACTIVE MAP</h2><span>地点をクリック・タップ</span></div>
-          <div class="geo-scroll" tabindex="0" aria-label="地図。小画面では横スクロール"><svg id="hero-map" viewBox="0 0 1200 990" role="group" aria-label="9駅とサードプレイス8件の位置を示すインタラクティブマップ。北が上。駅とサードプレイスを選ぶと詳細が開きます。"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#dfe8e2" stroke-width="1"/></pattern></defs><rect width="1200" height="990" fill="url(#grid)"/><text x="1120" y="70" class="geo-label">N ↑</text><path d="M130.0000 190.0000 L424.6494 380.5156 L570.3333 417.4876 L633.0079 436.9996 L699.7259 478.5076 L877.1719 500.5000 L926.8076 506.9980 L943.0989 653.5036 L985.9103 735.7996" class="map-corridor"/><g id="map-area" aria-hidden="true"><circle class="map-area-fill" r="35"/><circle class="map-area-inner" r="24"/><circle class="map-area-outer" r="44"/><circle class="map-area-wave" r="12"/></g><path d="M130.0000 190.0000 L424.6494 380.5156 L570.3333 417.4876 L633.0079 436.9996 L699.7259 478.5076 L877.1719 500.5000 L926.8076 506.9980 L943.0989 653.5036 L985.9103 735.7996" fill="none" stroke="#207254" stroke-width="5" stroke-linejoin="round"/><path d="M130 180 C65 145 230 65 330 65" fill="none" stroke="#8ea6a1" stroke-width="2" stroke-dasharray="2 7"/><g class="map-point" data-map-node="space" data-x="330" data-y="65" transform="translate(330 65)" role="button" tabindex="0" aria-label="SPACEの構想を開く"><circle class="map-hit" r="16"/><circle class="map-dot" r="6"/><text x="20" y="6" class="geo-label">SPACE / 宇宙つながり共同体</text></g>
-<g class="map-point map-rail" data-map-node="station-0" data-x="130.0000" data-y="190.0000" data-lat="35.594861" data-lon="139.345" transform="translate(130.0000 190.0000)" role="button" tabindex="0" aria-label="01 橋本の詳細を開く" aria-pressed="false"><title>橋本</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-21.0000 32.0000"/><text x="-104.0000" y="55.0000" class="geo-label">01 橋本 HUB</text></g><g class="map-point map-rail" data-map-node="station-1" data-x="424.6494" data-y="380.5156" data-lat="35.54194" data-lon="139.44556" transform="translate(424.6494 380.5156)" role="button" tabindex="0" aria-label="02 町田の詳細を開く" aria-pressed="false"><title>町田</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-28.6494 16.4844"/><text x="-100.6494" y="40.4844" class="geo-label">02 町田</text></g><g class="map-point map-rail" data-map-node="station-2" data-x="570.3333" data-y="417.4876" data-lat="35.53167" data-lon="139.49528" transform="translate(570.3333 417.4876)" role="button" tabindex="0" aria-label="03 長津田の詳細を開く" aria-pressed="false"><title>長津田</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-0.3333 -29.4876"/><text x="-24.3333" y="-92.4876" class="geo-label">03 長津田</text></g><g class="map-point map-rail" data-map-node="station-3" data-x="633.0079" data-y="436.9996" data-lat="35.52625" data-lon="139.51667" transform="translate(633.0079 436.9996)" role="button" tabindex="0" aria-label="04 十日市場の詳細を開く" aria-pressed="false"><title>十日市場</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L5.9921 -19.9996"/><text x="-12.0079" y="-26.9996" class="geo-label">04 十日市場</text></g><g class="map-point map-rail" data-map-node="station-4" data-x="699.7259" data-y="478.5076" data-lat="35.51472" data-lon="139.53944" transform="translate(699.7259 478.5076)" role="button" tabindex="0" aria-label="05 中山の詳細を開く" aria-pressed="false"><title>中山</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L23.2741 36.4924"/><text x="24.2741" y="57.4924" class="geo-label">05 中山</text></g><g class="map-point map-rail" data-map-node="station-5" data-x="877.1719" data-y="500.5000" data-lat="35.508611" data-lon="139.6" transform="translate(877.1719 500.5000)" role="button" tabindex="0" aria-label="06 小机の詳細を開く" aria-pressed="false"><title>小机</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-18.1719 -25.5000"/><text x="-72.1719" y="-33.5000" class="geo-label">06 小机</text></g><g class="map-point map-rail" data-map-node="station-6" data-x="926.8076" data-y="506.9980" data-lat="35.506806" data-lon="139.61694" transform="translate(926.8076 506.9980)" role="button" tabindex="0" aria-label="07 新横浜の詳細を開く" aria-pressed="false"><title>新横浜</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L23.1924 -25.9980"/><text x="26.1924" y="-146.9980" class="geo-label">07 新横浜</text></g><g class="map-point map-rail" data-map-node="station-7" data-x="943.0989" data-y="653.5036" data-lat="35.46611" data-lon="139.6225" transform="translate(943.0989 653.5036)" role="button" tabindex="0" aria-label="08 横浜の詳細を開く" aria-pressed="false"><title>横浜</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-93.0989 24.4964"/><text x="-173.0989" y="39.4964" class="geo-label">08 横浜</text></g><g class="map-point map-rail" data-map-node="station-8" data-x="985.9103" data-y="735.7996" data-lat="35.44325" data-lon="139.637111" transform="translate(985.9103 735.7996)" role="button" tabindex="0" aria-label="09 関内の詳細を開く" aria-pressed="false"><title>関内</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><text x="23.0897" y="8.2004" class="geo-label">09 関内</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-yorimichi" data-x="115.654" data-y="165.0495" data-lat="35.6017917" data-lon="139.3401039" transform="translate(115.654 165.0495)" role="button" tabindex="0" aria-label="コミュニティカフェより道の詳細を開く" aria-pressed="false"><title>コミュニティカフェより道</title><path class="label-leader" d="M0 0L77.3460 -28.0495"/><circle class="map-hit" r="12"/><circle class="map-dot" r="5"/><text x="87.3460" y="-25.0495" class="geo-label cafe-label">コミュニティカフェより道</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-makiba" data-x="162.3637" data-y="224.1176" data-lat="35.5853839" data-lon="139.3560453" transform="translate(162.3637 224.1176)" role="button" tabindex="0" aria-label="まきばカフェの詳細を開く" aria-pressed="false"><title>まきばカフェ</title><path class="label-leader" d="M0 0L80.6363 107.8824"/><circle class="map-hit" r="12"/><circle class="map-dot" r="5"/><text x="55.6363" y="130.8824" class="geo-label cafe-label">まきばカフェ</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-hidamari" data-x="517.6307" data-y="335.2877" data-lat="35.5545033" data-lon="139.4772933" transform="translate(517.6307 335.2877)" role="button" tabindex="0" aria-label="陽だまりカフェの詳細を開く" aria-pressed="false"><title>陽だまりカフェ</title><path class="label-leader" d="M0 0L-42.6307 -51.2877"/><circle class="map-hit" r="12"/><circle class="map-dot" r="5"/><text x="-172.6307" y="-61.2877" class="geo-label cafe-label">陽だまりカフェ</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-minami" data-x="558.5081" data-y="436.7454" data-lat="35.5263206" data-lon="139.4912442" transform="translate(558.5081 436.7454)" role="button" tabindex="0" aria-label="カフェ みなみの詳細を開く" aria-pressed="false"><title>カフェ みなみ</title><path class="label-leader" d="M0 0L-51.5081 41.2546"/><circle class="map-hit" r="12"/><circle class="map-dot" r="5"/><text x="-183.5081" y="50.2546" class="geo-label cafe-label">カフェ みなみ</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-tama" data-x="692.4860" data-y="475.0163" data-lat="35.5156898" data-lon="139.5369691" transform="translate(692.4860 475.0163)" role="button" tabindex="0" aria-label="TamaCafe（中山駅）の詳細を開く" aria-pressed="false"><title>TamaCafe（中山駅）</title><path class="label-leader" d="M0 0L84.5140 -97.0163"/><circle class="map-hit" r="6"/><circle class="map-dot" r="5"/><text x="54.5140" y="-110.0163" class="geo-label cafe-label">TamaCafe</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-lemon" data-x="701.4889" data-y="495.7325" data-lat="35.5099353" data-lon="139.5400417" transform="translate(701.4889 495.7325)" role="button" tabindex="0" aria-label="多世代交流カフェ レモンの庭の詳細を開く" aria-pressed="false"><title>多世代交流カフェ レモンの庭</title><path class="label-leader" d="M0 0L-125.4889 148.2675"/><circle class="map-hit" r="12"/><circle class="map-dot" r="5"/><text x="-298.4889" y="177.2675" class="geo-label cafe-label">多世代交流カフェ レモンの庭</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-kiricafe" data-x="598.6848" data-y="482.1558" data-lat="35.5137066" data-lon="139.504956" transform="translate(598.6848 482.1558)" role="button" tabindex="0" aria-label="ぷらっとkiricafe（霧が丘）の詳細を開く" aria-pressed="false"><title>ぷらっとkiricafe（霧が丘）</title><path class="label-leader" d="M0 0L-82.6848 47.8442"/><circle class="map-hit" r="14"/><circle class="map-dot" r="5"/><text x="-218.6848" y="75.8442" class="geo-label cafe-label">ぷらっとkiricafe</text><text x="-218.6848" y="99.8442" class="geo-note">霧が丘</text></g>
-<g class="map-point map-cafe" data-map-node="cafe-nostalgia" data-x="886.2880" data-y="507.8850" data-lat="35.5065596" data-lon="139.6031112" transform="translate(886.2880 507.8850)" role="button" tabindex="0" aria-label="町カフェ城郷ノスタルジア（小机駅）の詳細を開く" aria-pressed="false"><title>町カフェ城郷ノスタルジア（小机駅）</title><path class="label-leader" d="M0 0L-10.2880 103.1150"/><circle class="map-hit" r="9"/><circle class="map-dot" r="5"/><text x="-223.2880" y="133.1150" class="geo-label cafe-label">町カフェ城郷ノスタルジア</text></g>
-<text x="70" y="955" class="geo-note">緑：駅　橙の●：サードプレイス　路線の線形・SPACEの接続：模式表現</text></svg></div>
-          <div class="map-selection" aria-live="polite" aria-atomic="true">
-            <div class="map-selection-id"><span class="map-selection-label">選択中</span><div id="map-selection-name">中山</div><div id="map-selection-code">NODE 05 / 実証候補</div></div>
-            <div class="map-selection-copy"><p id="map-selection-description">周辺の生活圏にある居場所をつなぐ小規模実証の候補。</p><a href="#route" id="map-selection-link">駅の詳細を見る</a></div>
-          </div>
-          <div class="visual-caption"><span>緑：GREEN RAIL BELT</span><span>橙：● サードプレイス</span><span>北が上・橋本が北西／関内が南東</span></div><p class="geo-help">駅名・サードプレイス名またはマーカーを選ぶと詳細へ移動します。小さな画面では地図を横にスクロールできます。</p>
         </div>
       </div>
     </section>
-    <div class="wrap intro-band">
-      <div><strong>2</strong><span>つの構想<br>宇宙と地域</span></div>
-      <div><strong>9</strong><span>つの駅<br>沿線の生活圏</span></div>
-      <div><strong>1</strong><span>つの接点<br>橋本 Node01 / HUB</span></div>
-      <p>施設の新設を前提とせず、地域にある居場所とそこで活動する人に着目した構想です。</p>
-    </div>
-    <section class="wrap section" id="news" aria-labelledby="news-title">
-      <div class="section-head">
-        <div><p class="kicker">NEWS</p><h2 id="news-title">お知らせ</h2></div>
-      </div>
-      <div id="cafe-news">
-        <h3>各サードプレイスの最新のお知らせ</h3>
-        <!-- JSの読み込み前にも表示し、取得成功時に最新の一覧へ置き換える。 -->
-        <ul id="cafe-news-list">
-          <li><time datetime="2026-12-13">2026-12-13</time><a href="#place-hidamari">陽だまりカフェ</a><span>「「軒先掲示板」誕生」<a href="https://narusedai1234.com/archives/5419" target="_blank" rel="noopener noreferrer" aria-label="LINK：「軒先掲示板」誕生（出典：陽だまりカフェ、新しいタブで開く）">LINK</a></span></li>
-          <li><time datetime="2026-11-27">2026-11-27</time><a href="#place-kiricafe">ぷらっとkiricafe</a><span>「kiricafeカレンダー2026年12月」<a href="https://www.kirigaokaplatform.com/post/kiricafe%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC2026%E5%B9%B412%E6%9C%88" target="_blank" rel="noopener noreferrer" aria-label="LINK：kiricafeカレンダー2026年12月（出典：ぷらっとkiricafe、新しいタブで開く）">LINK</a></span></li>
-          <li><time datetime="2026-11-26">2026-11-26</time><a href="#place-makiba">まきばカフェ</a><span>「【食育通信みのり Vol.9】」<a href="https://www.bubethels.com/news-2/%E3%80%90%E9%A3%9F%E8%82%B2%E9%80%9A%E4%BF%A1%E3%81%BF%E3%81%AE%E3%82%8A-vol.9%E3%80%91" target="_blank" rel="noopener noreferrer" aria-label="LINK：【食育通信みのり Vol.9】（出典：NPO法人ベテルス、新しいタブで開く）">LINK</a></span></li>
-        </ul>
-      </div>
-      <p hidden id="news-error" role="alert">最新情報を取得できないため、保存済みのお知らせを表示しています。</p>
-    </section>
-    <section class="wrap section" id="story" aria-labelledby="story-title">
-      <div class="section-head">
-        <div><p class="kicker">SPACE BRIDGE CONSORTIUM</p><h2 id="story-title">宇宙つながり共同体</h2></div>
-        <p>カードを選ぶと、構想の背景・位置づけ・次の接点が表示されます。</p>
-      </div>
-      <div class="concept-shell">
-        <div class="concept-map" aria-label="構想の関係図">
-          <div class="lane-title space-lane"><span></span> 宇宙の流れ</div>
-          <button class="concept-node space-node" type="button" data-concept="consortium" aria-pressed="true"><span class="node-label">共同体構想</span><b>宇宙つながり共同体</b><small>Space Bridge Consortium.</small></button>
-          <div class="connector space merge-upper" aria-hidden="true"></div>
-          <button class="concept-node hub-node" type="button" data-concept="hub" aria-pressed="false"><span class="node-label">HUB・接点候補 / NODE01</span><b>KANAGAWA<br>Space Village</b><small>橋本で構想が交差する</small><span class="hub-orbit" aria-hidden="true"></span></button>
-          <div class="lane-title local-lane"><span></span> 地域の流れ</div>
-          <button class="concept-node local-node" type="button" data-concept="origin" aria-pressed="false"><span class="node-label">2018年・原点</span><b>GREEN LABEL</b><small>一帯一路構想</small></button>
-          <div class="connector local" aria-hidden="true"></div>
-          <button class="concept-node local-node" type="button" data-concept="belt" aria-pressed="false"><span class="node-label">地域ネットワーク構想</span><b>GREEN RAIL BELT</b><small>9駅の居場所ネットワーク</small></button>
-          <div class="connector local merge-lower" aria-hidden="true"></div>
+
+    <section class="wrap map-panel" id="interactive-map" aria-labelledby="map-title" aria-describedby="map-help">
+      <div class="map-header">
+        <div>
+          <p class="kicker" lang="en">INTERACTIVE MAP</p>
+          <h2 id="map-title">沿線マップ</h2>
         </div>
-        <div class="concept-detail" id="concept-detail" aria-live="polite" aria-atomic="true">
-          <div class="detail-side"><span class="status-label" id="concept-status">共同体構想</span><p class="detail-code" id="concept-code">宇宙の流れ / CONSORTIUM</p><h3 id="concept-title">宇宙つながり共同体</h3><p id="concept-lead">Space Bridge Consortium. — 宇宙をきっかけに市民団体、教育、地域などの人と活動をつなぐ構想。</p></div>
-          <div class="detail-main"><h4>何をつなぐのか</h4><p id="concept-body">宇宙データや宇宙をめぐる問いを、地上の暮らしや文化、産業、学びに接続する。NASA Space Apps Challengeへの参加・運営などを共同体の活動の一つとして位置づけ、継続的な交流の機会とする構想。</p><div class="relation"><span>関係性</span><p id="concept-relation">宇宙の交流・学びを継続する接点として、橋本のKANAGAWA Space Villageとの関わりを構想している。施設との公式な連携は未確定。</p></div><div id="concept-source"></div><div id="concept-actions" class="place-actions"></div></div>
-        </div>
+        <p id="map-help">駅名・施設名から詳細を開けます。</p>
+        <div class="legend"><span>駅</span><span>サードプレイス</span></div>
       </div>
-    </section>
-    <details class="static-reference"><summary>参照資料：静的な概略地図を表示</summary><section class="geography-section" aria-labelledby="geography-title"><div class="section-heading"><div><span class="eyebrow">REGIONAL MAP</span><h2 id="geography-title">9つの駅と、8つのサードプレイス。</h2></div><p>駅とサードプレイスの位置関係を、概略地図で確かめる。</p></div><figure class="geography-map"><a href="area-map.png" target="_blank" rel="noopener" aria-label="概略地図を原寸で開く"><img src="area-map.png" width="2400" height="1980" loading="lazy" alt="GREEN RAIL BELT概略地図。橋本が左上、関内が右下。9駅とサードプレイス8件の位置。"></a><figcaption>地図の左上が01橋本（HUB）、右下が09関内です。駅の番号は、下の駅一覧と共通です。画像を選ぶと原寸で開きます。</figcaption></figure><p class="map-number-guide">01 橋本 ／ 02 町田 ／ 03 長津田 ／ 04 十日市場 ／ 05 中山 ／ 06 小机 ／ 07 新横浜 ／ 08 横浜 ／ 09 関内</p><p class="source-note">緑の丸は駅、橙の丸はサードプレイス8件の位置です。</p></section></details>
-<section class="route-section" id="route" aria-labelledby="route-title">
-      <div class="wrap section">
-        <div class="section-head">
-          <div><p class="kicker">RAIL NETWORK</p><h2 id="route-title">沿線の9駅を探索する。</h2></div>
-          <p>駅を選択すると、そのノードの役割案が表示されます。</p>
-        </div>
-        <div class="route-card">
-          <div class="route-top"><span class="route-legend"><i></i> 沿線の9駅と構想ノードの役割</span><span class="route-note">橋本からの番号順／関内の役割：起点／対象外の途中駅を省略</span></div>
-          <ol id="station-list" class="station-list" aria-label="橋本から関内までの9駅の構想ノード">
-<li><button type="button" class="station hub-station" data-station="0" aria-pressed="false"><small>01</small><i></i><b>橋本</b><em>HUB構想</em></button></li>
-<li><button type="button" class="station" data-station="1" aria-pressed="false"><small>02</small><i></i><b>町田</b></button></li>
-<li><button type="button" class="station" data-station="2" aria-pressed="false"><small>03</small><i></i><b>長津田</b></button></li>
-<li><button type="button" class="station" data-station="3" aria-pressed="false"><small>04</small><i></i><b>十日市場</b></button></li>
-<li><button type="button" class="station pilot" data-station="4" aria-pressed="true"><small>05</small><i></i><b>中山</b><em>実証候補</em></button></li>
-<li><button type="button" class="station" data-station="5" aria-pressed="false"><small>06</small><i></i><b>小机</b></button></li>
-<li><button type="button" class="station" data-station="6" aria-pressed="false"><small>07</small><i></i><b>新横浜</b></button></li>
-<li><button type="button" class="station" data-station="7" aria-pressed="false"><small>08</small><i></i><b>横浜</b></button></li>
-<li><button type="button" class="station" data-station="8" aria-pressed="false"><small>09</small><i></i><b>関内</b><em>起点</em></button></li>
-</ol>
-          <div class="station-detail" aria-live="polite" aria-atomic="true">
-            <div class="station-identity"><span class="station-code" id="station-code">NODE 05</span><h3 id="station-name">中山</h3><span id="station-role" class="station-tag">実証候補</span></div>
-            <div class="station-information"><div class="station-basics"><h4>駅の基本情報</h4><dl><dt>所在地</dt><dd id="station-area"></dd></dl><div id="station-sources" class="fact-sources"></div><div id="station-actions" class="place-actions"></div></div><p id="station-place" class="station-place">TamaCafe、多世代交流カフェ レモンの庭、霧が丘のぷらっとkiricafe</p><button type="button" class="text-button" id="hub-link" hidden>橋本と宇宙構想の関係を見る</button></div>
+      <noscript><style>.map-header>p,#route,.geo-map,.map-return{display:none}</style><p class="map-footer">駅や施設を地図から選ぶにはJavaScriptを有効にしてください。施設一覧はそのまま使えます。</p></noscript>
+      <div class="geo-map">
+        <svg id="hero-map" viewBox="0 0 1200 990" role="group" aria-label="9駅と8施設の位置。上が北です。"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#dfe8e2" stroke-width="1"/></pattern></defs><rect width="1200" height="990" fill="url(#grid)"/><text x="1120" y="70" class="geo-label">N ↑</text><path d="M130.0000 190.0000 L424.6494 380.5156 L570.3333 417.4876 L633.0079 436.9996 L699.7259 478.5076 L877.1719 500.5000 L926.8076 506.9980 L943.0989 653.5036 L985.9103 735.7996" class="map-corridor"/><g id="map-area" aria-hidden="true" visibility="hidden"><circle class="map-area-fill" r="35"/><circle class="map-area-inner" r="24"/></g><path d="M130.0000 190.0000 L424.6494 380.5156 L570.3333 417.4876 L633.0079 436.9996 L699.7259 478.5076 L877.1719 500.5000 L926.8076 506.9980 L943.0989 653.5036 L985.9103 735.7996" fill="none" stroke="#207254" stroke-width="5" stroke-linejoin="round"/>
+        <g class="map-point map-rail" data-map-node="station-0" data-lat="35.594861" data-lon="139.345" transform="translate(130.0000 190.0000)" role="button" tabindex="0" aria-label="01 橋本の詳細を開く" aria-pressed="false"><title>橋本</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-21.0000 32.0000"/><text x="-104.0000" y="55.0000" class="geo-label">01 橋本</text></g>
+        <g class="map-point map-rail" data-map-node="station-1" data-lat="35.54194" data-lon="139.44556" transform="translate(424.6494 380.5156)" role="button" tabindex="0" aria-label="02 町田の詳細を開く" aria-pressed="false"><title>町田</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-28.6494 16.4844"/><text x="-100.6494" y="40.4844" class="geo-label">02 町田</text></g>
+        <g class="map-point map-rail" data-map-node="station-2" data-lat="35.53167" data-lon="139.49528" transform="translate(570.3333 417.4876)" role="button" tabindex="0" aria-label="03 長津田の詳細を開く" aria-pressed="false"><title>長津田</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-0.3333 -29.4876"/><text x="-24.3333" y="-92.4876" class="geo-label">03 長津田</text></g>
+        <g class="map-point map-rail" data-map-node="station-3" data-lat="35.52625" data-lon="139.51667" transform="translate(633.0079 436.9996)" role="button" tabindex="0" aria-label="04 十日市場の詳細を開く" aria-pressed="false"><title>十日市場</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L5.9921 -19.9996"/><text x="-12.0079" y="-26.9996" class="geo-label">04 十日市場</text></g>
+        <g class="map-point map-rail" data-map-node="station-4" data-lat="35.51472" data-lon="139.53944" transform="translate(699.7259 478.5076)" role="button" tabindex="0" aria-label="05 中山の詳細を開く" aria-pressed="false"><title>中山</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L23.2741 36.4924"/><text x="24.2741" y="57.4924" class="geo-label">05 中山</text></g>
+        <g class="map-point map-rail" data-map-node="station-5" data-lat="35.508611" data-lon="139.6" transform="translate(877.1719 500.5000)" role="button" tabindex="0" aria-label="06 小机の詳細を開く" aria-pressed="false"><title>小机</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-18.1719 -25.5000"/><text x="-72.1719" y="-33.5000" class="geo-label">06 小机</text></g>
+        <g class="map-point map-rail" data-map-node="station-6" data-lat="35.506806" data-lon="139.61694" transform="translate(926.8076 506.9980)" role="button" tabindex="0" aria-label="07 新横浜の詳細を開く" aria-pressed="false"><title>新横浜</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L23.1924 -25.9980"/><text x="26.1924" y="-146.9980" class="geo-label">07 新横浜</text></g>
+        <g class="map-point map-rail" data-map-node="station-7" data-lat="35.46611" data-lon="139.6225" transform="translate(943.0989 653.5036)" role="button" tabindex="0" aria-label="08 横浜の詳細を開く" aria-pressed="false"><title>横浜</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-93.0989 24.4964"/><text x="-173.0989" y="39.4964" class="geo-label">08 横浜</text></g>
+        <g class="map-point map-rail" data-map-node="station-8" data-lat="35.44325" data-lon="139.637111" transform="translate(985.9103 735.7996)" role="button" tabindex="0" aria-label="09 関内の詳細を開く" aria-pressed="false"><title>関内</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><text x="23.0897" y="8.2004" class="geo-label">09 関内</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-yorimichi" data-lat="35.6017917" data-lon="139.3401039" transform="translate(115.654 165.0495)" role="button" tabindex="0" aria-label="コミュニティカフェより道の詳細を開く" aria-pressed="false"><title>コミュニティカフェより道</title><path class="label-leader" d="M0 0L77.3460 -28.0495"/><circle class="map-hit" r="12"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="87.3460" y="-25.0495" class="geo-label cafe-label">コミュニティカフェより道</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-makiba" data-lat="35.5853839" data-lon="139.3560453" transform="translate(162.3637 224.1176)" role="button" tabindex="0" aria-label="まきばカフェの詳細を開く" aria-pressed="false"><title>まきばカフェ</title><path class="label-leader" d="M0 0L80.6363 107.8824"/><circle class="map-hit" r="12"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="55.6363" y="130.8824" class="geo-label cafe-label">まきばカフェ</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-hidamari" data-lat="35.5545033" data-lon="139.4772933" transform="translate(517.6307 335.2877)" role="button" tabindex="0" aria-label="陽だまりカフェの詳細を開く" aria-pressed="false"><title>陽だまりカフェ</title><path class="label-leader" d="M0 0L-42.6307 -51.2877"/><circle class="map-hit" r="12"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="-172.6307" y="-61.2877" class="geo-label cafe-label">陽だまりカフェ</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-minami" data-lat="35.5263206" data-lon="139.4912442" transform="translate(558.5081 436.7454)" role="button" tabindex="0" aria-label="カフェ みなみの詳細を開く" aria-pressed="false"><title>カフェ みなみ</title><path class="label-leader" d="M0 0L-51.5081 41.2546"/><circle class="map-hit" r="12"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="-183.5081" y="50.2546" class="geo-label cafe-label">カフェ みなみ</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-tama" data-lat="35.5156898" data-lon="139.5369691" transform="translate(692.4860 475.0163)" role="button" tabindex="0" aria-label="TamaCafe（中山駅）の詳細を開く" aria-pressed="false"><title>TamaCafe（中山駅）</title><path class="label-leader" d="M0 0L84.5140 -97.0163"/><circle class="map-hit" r="6"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="54.5140" y="-110.0163" class="geo-label cafe-label">TamaCafe</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-lemon" data-lat="35.5099353" data-lon="139.5400417" transform="translate(701.4889 495.7325)" role="button" tabindex="0" aria-label="多世代交流カフェ レモンの庭の詳細を開く" aria-pressed="false"><title>多世代交流カフェ レモンの庭</title><path class="label-leader" d="M0 0L-125.4889 148.2675"/><circle class="map-hit" r="12"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="-298.4889" y="177.2675" class="geo-label cafe-label">多世代交流カフェ レモンの庭</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-kiricafe" data-lat="35.5137066" data-lon="139.504956" transform="translate(598.6848 482.1558)" role="button" tabindex="0" aria-label="ぷらっとkiricafe（霧が丘）の詳細を開く" aria-pressed="false"><title>ぷらっとkiricafe（霧が丘）</title><path class="label-leader" d="M0 0L-82.6848 47.8442"/><circle class="map-hit" r="14"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="-218.6848" y="75.8442" class="geo-label cafe-label">ぷらっとkiricafe</text><text x="-218.6848" y="99.8442" class="geo-note">霧が丘</text></g>
+        <g class="map-point map-cafe" data-map-node="cafe-nostalgia" data-lat="35.5065596" data-lon="139.6031112" transform="translate(886.2880 507.8850)" role="button" tabindex="0" aria-label="町カフェ城郷ノスタルジア（小机駅）の詳細を開く" aria-pressed="false"><title>町カフェ城郷ノスタルジア（小机駅）</title><path class="label-leader" d="M0 0L-10.2880 103.1150"/><circle class="map-hit" r="9"/><path class="map-dot" d="M0 -7 7 0 0 7 -7 0Z"/><text x="-223.2880" y="133.1150" class="geo-label cafe-label">町カフェ城郷ノスタルジア</text></g>
+        <text x="45" y="952" class="geo-note map-key">○ 駅　◆ サードプレイス　　線は駅の並びを示します。途中の駅は一部省略しています。</text></svg>
+      </div>
+      <div id="route">
+        <ol class="station-list" id="station-list" aria-label="橋本から関内までの掲載駅">
+          <li><button type="button" data-station="0" aria-controls="station-detail" aria-pressed="false"><span>01</span><b>橋本</b></button></li>
+          <li><button type="button" data-station="1" aria-controls="station-detail" aria-pressed="false"><span>02</span><b>町田</b></button></li>
+          <li><button type="button" data-station="2" aria-controls="station-detail" aria-pressed="false"><span>03</span><b>長津田</b></button></li>
+          <li><button type="button" data-station="3" aria-controls="station-detail" aria-pressed="false"><span>04</span><b>十日市場</b></button></li>
+          <li><button type="button" data-station="4" aria-controls="station-detail" aria-pressed="false"><span>05</span><b>中山</b></button></li>
+          <li><button type="button" data-station="5" aria-controls="station-detail" aria-pressed="false"><span>06</span><b>小机</b></button></li>
+          <li><button type="button" data-station="6" aria-controls="station-detail" aria-pressed="false"><span>07</span><b>新横浜</b></button></li>
+          <li><button type="button" data-station="7" aria-controls="station-detail" aria-pressed="false"><span>08</span><b>横浜</b></button></li>
+          <li><button type="button" data-station="8" aria-controls="station-detail" aria-pressed="false"><span>09</span><b>関内</b></button></li>
+        </ol>
+        <section id="station-detail" tabindex="-1" aria-labelledby="station-name" aria-describedby="station-area station-lines" hidden>
+          <div>
+            <p id="station-area"></p>
+            <h3 id="station-name"></h3>
+            <a id="station-directions" class="external" target="_blank" rel="noopener noreferrer">Google マップで経路を見る</a>
           </div>
-          <div class="network-places">
-            <h4>沿線のサードプレイス</h4>
-            <ul>
-              <li>橋本駅：<button class="cafe-link" type="button" id="place-yorimichi" data-cafe="yorimichi">コミュニティカフェより道</button></li>
-              <li>橋本駅：<button class="cafe-link" type="button" id="place-makiba" data-cafe="makiba">まきばカフェ</button></li>
-              <li>町田方面：<button class="cafe-link" type="button" id="place-hidamari" data-cafe="hidamari">陽だまりカフェ</button></li>
-              <li>長津田駅：<button class="cafe-link" type="button" id="place-minami" data-cafe="minami">カフェ みなみ</button></li>
-              <li>中山駅：<button class="cafe-link" type="button" id="place-tama" data-cafe="tama">TamaCafe</button></li>
-              <li>中山駅：<button class="cafe-link" type="button" id="place-lemon" data-cafe="lemon">多世代交流カフェ レモンの庭</button></li>
-              <li>霧が丘（十日市場・中山）：<button class="cafe-link" type="button" id="place-kiricafe" data-cafe="kiricafe">ぷらっとkiricafe</button></li>
-              <li>小机駅：<button class="cafe-link" type="button" id="place-nostalgia" data-cafe="nostalgia">町カフェ城郷ノスタルジア</button></li>
-            </ul>
-            <p>GREEN RAIL BELTが沿線のサードプレイスを自主的に紹介しています。</p>
+          <div>
+            <h4>路線・乗り換え</h4>
+            <p id="station-lines"></p>
+            <h4>周辺のサードプレイス</h4>
+            <div id="station-place"></div>
+            <p id="village" hidden>橋本駅前のミウィ橋本2階には、神奈川県が2025年12月23日に開設した宇宙関連企業・団体の交流施設があります。
+              <a href="https://www.pref.kanagawa.jp/osirase/0604/spacevillage/index.html" target="_blank" rel="noopener noreferrer" class="external" aria-label="KANAGAWA Space Village 公式サイト（新しいタブで開く）">KANAGAWA Space Village 公式サイト</a>
+            </p>
+            <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
           </div>
-          <article id="cafe-detail" class="cafe-detail" tabindex="-1" aria-labelledby="cafe-name" hidden>
-            <span class="station-tag" id="cafe-area"></span>
-            <h3 id="cafe-name"></h3>
-            <p id="cafe-intro"></p>
+        </section>
+      </div>
+      <div class="map-footer">
+        <p>01〜09はこのサイトの掲載順です。途中の駅は一部省略しています。</p>
+        <a href="area-map.png?v=guide-2" target="_blank" rel="noopener" class="external" aria-label="乗り換え路線入りの地図を開く（画像、新しいタブ）">乗り換え路線入りの地図を開く（画像）</a>
+      </div>
+    </section>
+
+    <section class="wrap content" id="news" aria-labelledby="news-title">
+      <h2 id="news-title">各施設の最新のお知らせ</h2>
+      <ul id="cafe-news-list">
+        <li>
+          <time datetime="2026-12-13">2026-12-13</time>
+          <a href="#place-hidamari" aria-label="陽だまりカフェの施設詳細">陽だまりカフェ</a>
+          <a href="https://narusedai1234.com/archives/5419" class="external" target="_blank" rel="noopener noreferrer" aria-label="「軒先掲示板」誕生（陽だまりカフェのお知らせ、新しいタブで開く）">「軒先掲示板」誕生</a>
+        </li>
+        <li>
+          <time datetime="2026-11-27">2026-11-27</time>
+          <a href="#place-kiricafe" aria-label="ぷらっとkiricafeの施設詳細">ぷらっとkiricafe</a>
+          <a href="https://www.kirigaokaplatform.com/post/kiricafe%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC2026%E5%B9%B412%E6%9C%88" class="external" target="_blank" rel="noopener noreferrer" aria-label="kiricafeカレンダー2026年12月（ぷらっとkiricafeのお知らせ、新しいタブで開く）">kiricafeカレンダー2026年12月</a>
+        </li>
+        <li>
+          <time datetime="2026-11-26">2026-11-26</time>
+          <a href="#place-makiba" aria-label="まきばカフェの施設詳細">まきばカフェ</a>
+          <a href="https://www.bubethels.com/news-2/%E3%80%90%E9%A3%9F%E8%82%B2%E9%80%9A%E4%BF%A1%E3%81%BF%E3%81%AE%E3%82%8A-vol.9%E3%80%91" class="external" target="_blank" rel="noopener noreferrer" aria-label="【食育通信みのり Vol.9】（まきばカフェのお知らせ、新しいタブで開く）">【食育通信みのり Vol.9】</a>
+        </li>
+      </ul>
+      <p hidden id="news-error" role="status">最新情報を取得できないため、保存済みのお知らせを表示しています。</p>
+    </section>
+
+    <section class="wrap content" id="places" aria-labelledby="places-title">
+      <h2 id="places-title">サードプレイス一覧</h2>
+      <p>施設名を選ぶと、活動内容や住所、行き方を確認できます。矢印 ↗ のリンクは新しいタブで開きます。</p>
+      <div class="place-list">
+        <details name="places" id="place-yorimichi" data-cafe="yorimichi" data-stations="0">
+          <summary><span class="place-area">橋本駅</span><strong>コミュニティカフェより道</strong></summary>
+          <div class="place-body">
+            <p>元橋本町で火曜日に開かれる、世代や属性を超えて交流できる居場所です。</p>
             <dl>
-              <div><dt>住所</dt><dd id="cafe-address"></dd></div>
-              <div id="cafe-hours-row"><dt>営業時間・開催時間</dt><dd id="cafe-hours"></dd></div>
-              <div id="cafe-operator-row"><dt>運営</dt><dd id="cafe-operator"></dd></div>
+              <div><dt>住所</dt><dd>相模原市緑区元橋本町2-33</dd></div>
+              <div><dt>営業時間・開催時間</dt><dd>火曜 13:30〜16:00</dd></div>
             </dl>
-            <div id="cafe-sources" class="fact-sources"></div>
-            <div id="cafe-actions" class="place-actions"></div>
-          </article>
-          <p class="route-disclaimer">番号はGREEN RAIL BELT独自のノード番号です（JRの駅番号ではありません）。個別施設・運営者との連携や駅ごとの具体的な役割は、橋本のHUB構想・中山の実証候補を含め、今後確認・検討するものです。</p>
-        </div>
-        <div class="method-strip"><span class="method-label">地域での検討項目</span><div><b>調査対象</b><small>既存の居場所を調査</small></div><div><b>共有情報</b><small>活動・利用条件を整理</small></div><div><b>交流</b><small>人・場・情報の回遊</small></div><div><b>新設の必要性</b><small>不足する場を検討</small></div></div>
+            <div class="actions">
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%9B%B8%E6%A8%A1%E5%8E%9F%E5%B8%82%E7%B7%91%E5%8C%BA%E5%85%83%E6%A9%8B%E6%9C%AC%E7%94%BA2-33" target="_blank" rel="noopener noreferrer" aria-label="Google マップでコミュニティカフェより道への経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
+        <details name="places" id="place-makiba" data-cafe="makiba" data-stations="0">
+          <summary><span class="place-area">橋本駅</span><strong>まきばカフェ</strong></summary>
+          <div class="place-body">
+            <p>赤ちゃんから高齢の方までくつろげる、小山のサードプレイスです。橋本駅からの送迎も相談できます。</p>
+            <dl>
+              <div><dt>住所</dt><dd>相模原市中央区小山3-31-3</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="external official" href="https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener noreferrer" aria-label="まきばカフェの公式サイト（新しいタブで開く）">まきばカフェの公式サイト</a>
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%9B%B8%E6%A8%A1%E5%8E%9F%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%B0%8F%E5%B1%B13-31-3" target="_blank" rel="noopener noreferrer" aria-label="Google マップでまきばカフェへの経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
+        <details name="places" id="place-hidamari" data-cafe="hidamari" data-stations="1">
+          <summary><span class="place-area">町田方面</span><strong>陽だまりカフェ</strong></summary>
+          <div class="place-body">
+            <p>町田市成瀬台で多世代が交流するサードプレイスです。「きんじょの本棚」があります。</p>
+            <dl>
+              <div><dt>住所</dt><dd>町田市成瀬台3-8-1</dd></div>
+              <div><dt>営業時間・開催時間</dt><dd>月〜金曜 9:00〜17:00</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="external official" href="https://narusedai1234.com/" target="_blank" rel="noopener noreferrer" aria-label="陽だまりカフェの公式サイト（新しいタブで開く）">陽だまりカフェの公式サイト</a>
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%94%BA%E7%94%B0%E5%B8%82%E6%88%90%E7%80%AC%E5%8F%B03-8-1" target="_blank" rel="noopener noreferrer" aria-label="Google マップで陽だまりカフェへの経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
+        <details name="places" id="place-minami" data-cafe="minami" data-stations="2">
+          <summary><span class="place-area">長津田駅</span><strong>カフェ みなみ</strong></summary>
+          <div class="place-body">
+            <p>長津田駅から徒歩13分。南長津田団地で、100円の飲み物を楽しみながら世代を超えて交流できる場です。</p>
+            <dl>
+              <div><dt>住所</dt><dd>横浜市緑区長津田町3016-1</dd></div>
+              <div><dt>営業時間・開催時間</dt><dd>月〜金曜 10:00〜15:00、日曜 10:00〜12:00</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%B7%91%E5%8C%BA%E9%95%B7%E6%B4%A5%E7%94%B0%E7%94%BA3016-1" target="_blank" rel="noopener noreferrer" aria-label="Google マップでカフェ みなみへの経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
+        <details name="places" id="place-kiricafe" data-cafe="kiricafe" data-stations="3 4">
+          <summary><span class="place-area">霧が丘（十日市場駅・中山駅）</span><strong>ぷらっとkiricafe</strong></summary>
+          <div class="place-body">
+            <p>2023年1月に霧が丘グリーンタウン内にオープンした地域のサードプレイスです。世代や国籍を超えて人が集います。</p>
+            <dl>
+              <div><dt>住所</dt><dd>横浜市緑区霧が丘3-26-1 霧が丘グリーンタウン商店街 205号室</dd></div>
+              <div><dt>営業時間・開催時間</dt><dd>月・火・木・金曜 9:30〜16:00、土曜 7:00〜9:00</dd></div>
+              <div><dt>運営</dt><dd>NPO法人霧が丘ぷらっとほーむ</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="external official" href="https://www.kirigaokaplatform.com/cafe" target="_blank" rel="noopener noreferrer" aria-label="ぷらっとkiricafeの公式サイト（新しいタブで開く）">ぷらっとkiricafeの公式サイト</a>
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%B7%91%E5%8C%BA%E9%9C%A7%E3%81%8C%E4%B8%983-26-1%20%E9%9C%A7%E3%81%8C%E4%B8%98%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%BF%E3%82%A6%E3%83%B3%E5%95%86%E5%BA%97%E8%A1%97%20205%E5%8F%B7%E5%AE%A4" target="_blank" rel="noopener noreferrer" aria-label="Google マップでぷらっとkiricafeへの経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
+        <details name="places" id="place-tama" data-cafe="tama" data-stations="4">
+          <summary><span class="place-area">中山駅</span><strong>TamaCafe</strong></summary>
+          <div class="place-body">
+            <p>中山駅から徒歩4分。かつての寿司店「玉寿司」から一文字を受け継ぎ、2023年からは曜日ごとに異なる運営者がスペースをシェアしています。</p>
+            <dl>
+              <div><dt>住所</dt><dd>横浜市緑区台村町186 1階</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="external official" href="https://tama-cafe-nakayama.jimdofree.com/" target="_blank" rel="noopener noreferrer" aria-label="TamaCafeの公式サイト（新しいタブで開く）">TamaCafeの公式サイト</a>
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%B7%91%E5%8C%BA%E5%8F%B0%E6%9D%91%E7%94%BA186%201%E9%9A%8E" target="_blank" rel="noopener noreferrer" aria-label="Google マップでTamaCafeへの経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
+        <details name="places" id="place-lemon" data-cafe="lemon" data-stations="4">
+          <summary><span class="place-area">中山駅</span><strong>多世代交流カフェ レモンの庭</strong></summary>
+          <div class="place-body">
+            <p>中山駅から徒歩9分。赤ちゃんも障がいのある子もふらっと立ち寄れる、多世代の居場所です。</p>
+            <dl>
+              <div><dt>住所</dt><dd>横浜市緑区中山5-4-7</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="external official" href="https://www.flatgarden-yokohama.com/lemongarden" target="_blank" rel="noopener noreferrer" aria-label="多世代交流カフェ レモンの庭の公式サイト（新しいタブで開く）">多世代交流カフェ レモンの庭の公式サイト</a>
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%A8%AA%E6%B5%9C%E5%B8%82%E7%B7%91%E5%8C%BA%E4%B8%AD%E5%B1%B15-4-7" target="_blank" rel="noopener noreferrer" aria-label="Google マップで多世代交流カフェ レモンの庭への経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
+        <details name="places" id="place-nostalgia" data-cafe="nostalgia" data-stations="5">
+          <summary><span class="place-area">小机駅</span><strong>町カフェ城郷ノスタルジア</strong></summary>
+          <div class="place-body">
+            <p>2024年1月にオープンしたサードプレイスです。シニアサロン「とりやまの郷」を運営し、地域の団体と一緒にイベントを開いています。</p>
+            <dl>
+              <div><dt>住所</dt><dd>横浜市港北区鳥山町1013</dd></div>
+              <div><dt>運営</dt><dd>一般社団法人 居場所づくり濱なかま</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="external" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%A8%AA%E6%B5%9C%E5%B8%82%E6%B8%AF%E5%8C%97%E5%8C%BA%E9%B3%A5%E5%B1%B1%E7%94%BA1013" target="_blank" rel="noopener noreferrer" aria-label="Google マップで町カフェ城郷ノスタルジアへの経路を見る（新しいタブで開く）">Google マップで経路を見る</a>
+              <a class="map-return" href="#interactive-map">沿線マップに戻る</a>
+            </div>
+          </div>
+        </details>
       </div>
+      <p class="note">GREEN RAIL BELTが独自に調べて紹介しています。掲載は施設や運営者との提携を意味しません。</p>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><div><b>GREEN RAIL BELT</b><span>宇宙と地域をつなぐ居場所ネットワーク構想</span></div><p>本サイトはGREEN RAIL BELTの構想を紹介するものです。神奈川県その他の関係機関による承認、共催、公式連携を示すものではありません。</p></div></footer>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <b>GREEN RAIL BELT</b>
+        <p>2018年のGREEN LABEL「一帯一路構想」から、鉄道沿線を一つの地域として捉える考え方を受け継いでいます。</p>
+      </div>
+      <a href="#top">ページ上部に戻る ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

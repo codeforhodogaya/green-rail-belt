@@ -1,45 +1,5 @@
 [
   {
-    "location": "サイト更新",
-    "category": "お知らせ",
-    "tags": ["地図"],
-    "date": "2026-12-15",
-    "title": "サードプレイス8件の位置を地図に反映",
-    "body": "5件の座標を追加し、地図上の橙の丸で全8件の位置を確認できるようにしました。",
-    "sourceName": "GitHub",
-    "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/map-coordinates.json"
-  },
-  {
-    "location": "サイト更新",
-    "category": "お知らせ",
-    "tags": ["乗り換え"],
-    "date": "2026-12-15",
-    "title": "9駅の乗り換え路線を掲載",
-    "body": "橋本から関内までの乗り換え路線を地図上に表示しました。",
-    "sourceName": "GitHub",
-    "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/app.js"
-  },
-  {
-    "location": "サイト更新",
-    "category": "お知らせ",
-    "tags": ["掲載情報"],
-    "date": "2026-12-15",
-    "title": "沿線のサードプレイスを6件追加",
-    "body": "新たに6件を紹介し、掲載数は合計8件になりました。",
-    "sourceName": "GitHub",
-    "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/README.md"
-  },
-  {
-    "location": "サイト更新",
-    "category": "お知らせ",
-    "tags": ["掲載情報"],
-    "date": "2026-12-15",
-    "title": "沿線のサードプレイスを実名で紹介",
-    "body": "地域の居場所を探せるよう、名称や住所、紹介情報を出典とともに掲載しました。",
-    "sourceName": "GitHub",
-    "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/README.md"
-  },
-  {
     "location": "陽だまりカフェ",
     "date": "2026-12-13",
     "title": "「軒先掲示板」誕生",
@@ -62,13 +22,5 @@
     "body": "ベテルス食育委員会が食育通信「みのり」Vol.9（秋号）を発行。特集は「秋の味覚を堪能しよう！」。",
     "sourceName": "NPO法人ベテルス",
     "sourceUrl": "https://www.bubethels.com/news-2/%E3%80%90%E9%A3%9F%E8%82%B2%E9%80%9A%E4%BF%A1%E3%81%BF%E3%81%AE%E3%82%8A-vol.9%E3%80%91"
-  },
-  {
-    "location": "KANAGAWA Space Village",
-    "date": "2026-09-03",
-    "title": "2026年9月・10月開催のイベント",
-    "body": "9月14日「宇宙産業への挑戦を考える －最前線の技術・ビジネス・キャリアから未来を探る－」、9月18日「企業見学バスツアー」、10月28日「企業と学生によるグループワーク」の開催予告。",
-    "sourceName": "KANAGAWA Space Village",
-    "sourceUrl": "https://www.pref.kanagawa.jp/osirase/0604/spacevillage/"
   }
 ]
