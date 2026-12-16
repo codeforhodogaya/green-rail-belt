@@ -55,3 +55,5 @@ Chromium の 1440×900 と 390×844（タッチ操作のエミュレーション
 
 - 経路は renderActions で Google マップの目的地を指定します。駅は stationBasics の所在地と駅名、サードプレイスは cafeDetails の住所、KANAGAWA Space Village は concepts.hub.destination の入居施設を使用します。
 - 路線の照合資料は [TrainLCD StationAPI の駅・路線データ](https://github.com/TrainLCD/StationAPI/tree/bc5c30c26e8ddf0efb7c82a4749cb3d2dd974560/data) です。十日市場と小机は横浜線のみです。橋本付近の建設中の駅は営業路線とは区別しています。
+
+更新後は `node --check app.js && node validate.cjs` で構文と初期表示の一致を確認します。
