@@ -16,15 +16,17 @@ jobs:
           from playwright.sync_api import sync_playwright
           from urllib.parse import urljoin,urlsplit
           import re,shutil
-          links=['https://www.nagilife.com/hamanakama/','https://www.sagamiharashishakyo.or.jp/','https://www.midori-ippo.com/tenpo/tenpo-1153/']
+          links=['https://www.nagilife.com/hamanakama/','https://www.sagamiharashishakyo.or.jp/activity/chikushakyo/hashimoto/index.html','https://www.midori-ippo.com/tenpo/tenpo-1153/']
           with sync_playwright() as pw:
               b=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
               p=b.new_page(locale="ja-JP",java_script_enabled=False)
+              p.route("**/*",lambda route:route.abort())
               for link in links:
                   try:
-                      res=p.request.get(link,timeout=23000)
-                      p.set_content(res.text(),wait_until='domcontentloaded')
+                      res=p.request.get(link,timeout=30000)
+                      p.set_content('<base href="'+res.url+'">'+res.text(),wait_until='domcontentloaded')
                       txt=p.locator('body').inner_text()
+                      print(re.findall(r".{0,45}(?:より道|みなみ|ノスタルジア|濱なかま).{0,50}",txt)[:8])
                       print(link,res.status,p.title()[:100],re.findall(r'より道|カフェ\s*みなみ|城郷ノスタルジア|濱なかま|居場所づくり|鳥山町|相模原市社会福祉協議会',txt)[:8],flush=True)
                       for a in p.locator('a[href]').all():
                           href=urljoin(res.url,a.get_attribute('href'))
