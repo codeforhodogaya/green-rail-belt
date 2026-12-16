@@ -126,3 +126,5 @@ html{scroll-behavior:auto}.geo-scroll{scroll-behavior:auto}.map-point .map-dot{a
   .nav-inner nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 10px}
   html{scroll-padding-top:120px}
 }
+
+.map-transfer{font-size:17px;font-weight:600;fill:#315c50}
