@@ -14,30 +14,25 @@ jobs:
           python3 -m pip install -q playwright==1.55.0
           python3 - <<'PYTEST'
           from playwright.sync_api import sync_playwright
-          from urllib.parse import urljoin, urlsplit
-          import re, json, shutil
-          links=['https://www.pref.kanagawa.jp/osirase/0604/spacevillage/index.html', 'https://www.sagamihara-shakyo.or.jp/hashimoto/', 'https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7', 'https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7/', 'https://narusedai1234.com/', 'https://www.midori-ippo.com/tenpo/tenpo-1153/', 'https://tama-cafe-nakayama.jimdofree.com/', 'https://tamacafe-nakayama.jimdofree.com/access/', 'https://www.flatgarden-yokohama.com/lemongarden', 'https://flatgarden-yokohama.com/lemongarden/', 'https://www.kirigaokaplatform.com/cafe', 'https://kirigaokaplatform.com/cafe/', 'https://www.city.yokohama.lg.jp/kohoku/kusei/kohoku-press/20221130_jonof.html', 'https://machi-ful.net/archives/group/87', 'https://narusedai1234.com/archives/5419', 'https://www.kirigaokaplatform.com/post/kiricafe%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC2026%E5%B9%B412%E6%9C%88', 'https://www.bubethels.com/news-2/%E3%80%90%E9%A3%9F%E8%82%B2%E9%80%9A%E4%BF%A1%E3%81%BF%E3%81%AE%E3%82%8A-vol.9%E3%80%91', 'https://www.pref.kanagawa.jp/osirase/0604/spacevillage/']
-          links.extend(["https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9","https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"])
+          from urllib.parse import urljoin,urlsplit
+          import re,shutil
+          links=['https://www.nagilife.com/hamanakama/','https://www.sagamiharashishakyo.or.jp/','https://www.midori-ippo.com/tenpo/tenpo-1153/']
           with sync_playwright() as pw:
               b=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
-              p=b.new_page(locale="ja-JP", java_script_enabled=False)
-              for link in dict.fromkeys(links):
+              p=b.new_page(locale="ja-JP",java_script_enabled=False)
+              for link in links:
                   try:
-                      res=p.request.get(link,timeout=13000)
-                      if 'html' not in res.headers.get('content-type',''):
-                          print(link,res.status,res.headers.get('content-type'))
-                          continue
+                      res=p.request.get(link,timeout=23000)
                       p.set_content(res.text(),wait_until='domcontentloaded')
                       txt=p.locator('body').inner_text()
-                      print(link,res.status,p.title()[:100],re.findall(r'より道|カフェ\s*みなみ|城郷ノスタルジア|まきばカフェ|陽だまり|[Tt]ama[Cc]afe|レモンの庭|kiri[Cc]afe|Space Village',txt)[:4],flush=True)
-                      if any(s in link for s in ['sagamihara-shakyo.or.jp','midori-ippo.com','yokohama.lg.jp','machi-ful.net']):
-                          for a in p.locator('a[href]').all():
-                              href=urljoin(res.url,a.get_attribute('href'))
-                              label=a.text_content().strip()
-                              if href.startswith('https:') and (re.search('より道|みなみ|ノスタルジア|濱なかま|ホームページ|公式サイト',label) or urlsplit(href).hostname!=urlsplit(res.url).hostname and 'machi-ful.net' in link):
-                                  print('Reference link',label[:65].replace('\n',' '),href.split('?')[0][:110])
+                      print(link,res.status,p.title()[:100],re.findall(r'より道|カフェ\s*みなみ|城郷ノスタルジア|濱なかま|居場所づくり|鳥山町|相模原市社会福祉協議会',txt)[:8],flush=True)
+                      for a in p.locator('a[href]').all():
+                          href=urljoin(res.url,a.get_attribute('href'))
+                          label=a.text_content().strip()
+                          if href.startswith('https:') and re.search('より道|みなみ|ノスタルジア|濱なかま|サロン|橋本|地区社会福祉|地区社協|ホームページ|公式サイト|町カフェ',label):
+                              print('Reference link',label[:65].replace('\n',' '),href.split('?')[0][:120])
                   except Exception as e:
-                      print(link,"Could not check",str(e).splitlines()[0][:170])
+                      print(link,str(e).splitlines()[0][:120])
               b.close()
 
           PYTEST
