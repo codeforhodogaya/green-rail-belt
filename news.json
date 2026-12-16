@@ -30,5 +30,37 @@
     "body": "地域の居場所を探せるよう、店名や住所、紹介情報を出典とともに掲載しました。",
     "sourceName": "GitHub",
     "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/README.md"
+  },
+  {
+    "location": "陽だまりカフェ",
+    "date": "2026-12-13",
+    "title": "「軒先掲示板」誕生",
+    "body": "成瀬台作戦会議で誕生した情報発信班による手作り掲示板「軒先掲示板」がデビュー。今後、各ご家庭のフェンスを借りて情報発信の場を増やしていく予定。",
+    "sourceName": "陽だまりカフェ",
+    "sourceUrl": "https://narusedai1234.com/archives/5419"
+  },
+  {
+    "location": "ぷらっとkiricafe",
+    "date": "2026-11-27",
+    "title": "kiricafeカレンダー2026年12月",
+    "body": "2026年12月にkiricafeで予定されているイベントの一覧です。",
+    "sourceName": "ぷらっとkiricafe",
+    "sourceUrl": "https://www.kirigaokaplatform.com/post/kiricafe%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC2026%E5%B9%B412%E6%9C%88"
+  },
+  {
+    "location": "まきばカフェ",
+    "date": "2026-11-26",
+    "title": "【食育通信みのり Vol.9】",
+    "body": "ベテルス食育委員会が食育通信「みのり」Vol.9（秋号）を発行。特集は「秋の味覚を堪能しよう！」。",
+    "sourceName": "NPO法人ベテルス",
+    "sourceUrl": "https://www.bubethels.com/news-2/%E3%80%90%E9%A3%9F%E8%82%B2%E9%80%9A%E4%BF%A1%E3%81%BF%E3%81%AE%E3%82%8A-vol.9%E3%80%91"
+  },
+  {
+    "location": "KANAGAWA Space Village",
+    "date": "2026-09-03",
+    "title": "2026年9月・10月開催のイベント",
+    "body": "9月14日「宇宙産業への挑戦を考える －最前線の技術・ビジネス・キャリアから未来を探る－」、9月18日「企業見学バスツアー」、10月28日「企業と学生によるグループワーク」の開催予告。",
+    "sourceName": "KANAGAWA Space Village",
+    "sourceUrl": "https://www.pref.kanagawa.jp/osirase/0604/spacevillage/"
   }
 ]
