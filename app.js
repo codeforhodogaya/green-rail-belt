@@ -175,6 +175,12 @@ function renderMapSelection(key) {
     };
   }
   if(!data) return;
+  // 狭い画面でも選択地点とラベルをまとめて表示する。
+  const viewport=point.closest('.geo-scroll');
+  if(viewport.scrollWidth>viewport.clientWidth){
+    const bounds=point.getBoundingClientRect();
+    viewport.scrollLeft+=bounds.left+bounds.width/2-viewport.getBoundingClientRect().left-viewport.clientWidth/2;
+  }
   mapPoints.forEach(node=>node.setAttribute('aria-pressed',String(node===point)));
   const area=$('map-area');area.setAttribute('transform','translate('+point.dataset.x+' '+point.dataset.y+')');area.style.color=data.color;
   $('map-selection-name').textContent=data.name;
@@ -284,10 +290,10 @@ function mapTransferRows(name){
   const rows=service.replace(/（[^）]*）/g,'')
     .replace(/^JR横浜線・/,'JR').replace(/^JR横浜線、?/,'')
     .split('、').filter(Boolean)
-    .flatMap(group=>group.split(/・(?=京浜東北線|湘南新宿ライン|相鉄新横浜線)/))
+    .flatMap(group=>group.split(/・(?=こどもの国線|京浜東北線|湘南新宿ライン|相鉄新横浜線)/))
     .flatMap(group=>group.replace('横浜市営地下鉄','横浜市営地下鉄\n').split('\n'));
   if(construction){
-    rows.push(`${construction.name}（${construction.line}・${construction.status}）`);
+    rows.push(`${construction.name}（${construction.status}）`,construction.line);
   }
   return rows;
 }
@@ -298,7 +304,7 @@ function addMapTransfers(point,name){
     const text=document.createElementNS(label.namespaceURI,'text');
     text.setAttribute('class','geo-label map-transfer');
     text.setAttribute('x',label.getAttribute('x'));
-    text.setAttribute('y',Number(label.getAttribute('y'))+24*(index+1));
+    text.setAttribute('y',Number(label.getAttribute('y'))+26+24*index);
     text.textContent=row;
     point.append(text);
   });
