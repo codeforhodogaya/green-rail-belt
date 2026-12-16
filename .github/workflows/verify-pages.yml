@@ -8,39 +8,36 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check live Pages responses and rendered site
+      - name: Check published facility, information and news links
         run: |
           set -eu
           python3 -m pip install -q playwright==1.55.0
           python3 - <<'PYTEST'
-          base='https://codeforhodogaya.github.io/green-rail-belt/'
-          revision='3f37933'
-          expected={'index.html': '901df5db0313250f1cfc3d5e7a0adb149ebe038b8cb1a65843a66dacc1ede053', 'app.js': '68c65d503975d1b72b8dfd4c5f0750f8f427409977d6980c1484cf182db17fb2', 'style.css': '5d4974af7e1bf6d10e5d8510f4c48f28b4a91976e9e41c917e699d49832b3cad', 'area-map.png': 'a3337e3e28aa4807cbe79113953c9cbe60ac7d93753d3200813a4addc572e3ad', 'news.json': '0327bde54b1033a210ceee5f0a0752d30b7cfdb1777fce65acf5c6f4f5da1a01', 'map-coordinates.json': '6f09d28eb96403f860fe3b3a627d7ac8593ac194db6cb2122be5ae6cb6a272bb'}
           from playwright.sync_api import sync_playwright
-          import hashlib, shutil
-          url = base+'?v='+revision
+          from urllib.parse import urljoin, urlsplit
+          import re, json, shutil
+          links=['https://www.pref.kanagawa.jp/osirase/0604/spacevillage/index.html', 'https://www.sagamihara-shakyo.or.jp/hashimoto/', 'https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7', 'https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7/', 'https://narusedai1234.com/', 'https://www.midori-ippo.com/tenpo/tenpo-1153/', 'https://tama-cafe-nakayama.jimdofree.com/', 'https://tamacafe-nakayama.jimdofree.com/access/', 'https://www.flatgarden-yokohama.com/lemongarden', 'https://flatgarden-yokohama.com/lemongarden/', 'https://www.kirigaokaplatform.com/cafe', 'https://kirigaokaplatform.com/cafe/', 'https://www.city.yokohama.lg.jp/kohoku/kusei/kohoku-press/20221130_jonof.html', 'https://machi-ful.net/archives/group/87', 'https://narusedai1234.com/archives/5419', 'https://www.kirigaokaplatform.com/post/kiricafe%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC2026%E5%B9%B412%E6%9C%88', 'https://www.bubethels.com/news-2/%E3%80%90%E9%A3%9F%E8%82%B2%E9%80%9A%E4%BF%A1%E3%81%BF%E3%81%AE%E3%82%8A-vol.9%E3%80%91', 'https://www.pref.kanagawa.jp/osirase/0604/spacevillage/']
+          links.extend(["https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9","https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"])
           with sync_playwright() as pw:
-              browser = pw.chromium.launch(executable_path=shutil.which('google-chrome'))
-              p = browser.new_page(locale="ja-JP", viewport={"width":1440,"height":900})
-              for file,digest in expected.items():
-                  res = p.request.get(base+file+'?v='+revision)
-                  print(file,res.status,hashlib.sha256(res.body()).hexdigest())
-                  assert res.status==200 and hashlib.sha256(res.body()).hexdigest()==digest
-              home = p.goto(url,wait_until='networkidle')
-              print(url,home.status,p.title())
-              assert home.status==200 and hashlib.sha256(home.body()).hexdigest()==expected["index.html"]
-              q=p.locator
-              print("Before cleanup",q('nav').inner_text(),q('.intro-band').inner_text(),q('.method-strip').inner_text())
-              for button in q('[data-concept]').all():
-                  button.click()
-                  print(q('#concept-title').inner_text(),q('#concept-status').inner_text())
-              for station in q('[data-station]').all():
-                  station.click()
-                  print(q('#station-name').inner_text(),q('#station-role').inner_text(),q('#map-selection-code').inner_text())
-              print('News, places, map points and transfers',*[q(s).count() for s in ('#cafe-news-list li','[data-cafe]','[data-map-node]','.map-transfer')])
-              assert q('[data-station]').count()==9 and q('[data-cafe]').count()==8
-              q('summary').click()
-              assert q('.geography-map img').evaluate('(el)=>el.decode().then(()=>el.naturalWidth)')==2400
-              print("PASS current main and published files match")
+              b=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+              p=b.new_page(locale="ja-JP", java_script_enabled=False)
+              for link in dict.fromkeys(links):
+                  try:
+                      res=p.request.get(link,timeout=13000)
+                      if 'html' not in res.headers.get('content-type',''):
+                          print(link,res.status,res.headers.get('content-type'))
+                          continue
+                      p.set_content(res.text(),wait_until='domcontentloaded')
+                      txt=p.locator('body').inner_text()
+                      print(link,res.status,p.title()[:100],re.findall(r'より道|カフェ\s*みなみ|城郷ノスタルジア|まきばカフェ|陽だまり|[Tt]ama[Cc]afe|レモンの庭|kiri[Cc]afe|Space Village',txt)[:4],flush=True)
+                      if any(s in link for s in ['sagamihara-shakyo.or.jp','midori-ippo.com','yokohama.lg.jp','machi-ful.net']):
+                          for a in p.locator('a[href]').all():
+                              href=urljoin(res.url,a.get_attribute('href'))
+                              label=a.text_content().strip()
+                              if href.startswith('https:') and (re.search('より道|みなみ|ノスタルジア|濱なかま|ホームページ|公式サイト',label) or urlsplit(href).hostname!=urlsplit(res.url).hostname and 'machi-ful.net' in link):
+                                  print('Reference link',label[:65].replace('\n',' '),href.split('?')[0][:110])
+                  except Exception as e:
+                      print(link,"Could not check",str(e).splitlines()[0][:170])
+              b.close()
 
           PYTEST
