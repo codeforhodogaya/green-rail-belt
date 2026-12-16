@@ -7,25 +7,59 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Check public HTML and venue pages
+      - name: Verify published site at desktop and mobile widths
         run: |
-          python - <<'PY'
-          import requests, re, concurrent.futures
-          def check(url):
-              try:
-                  r=requests.get(url,timeout=15)
-                  r.encoding='utf-8'
-                  if "machi-ful.net" in url:
-                      print("nostalgia",re.findall(r".{0,30}ノスタルジア.{0,50}",r.text)[:3],re.findall(r'href="(https?://[^"]+)"',r.text)[-20:])
-                  print(r.status_code,r.url,re.findall(r'<title[^>]*>(.*?)</title>',r.text,re.S)[:1], [w for w in ['陽だまり','この駅から考えること','構想の流れと橋本の役割','公式サイト','latest-news-1','まきば','レモンの庭','kiricafe','TamaCafe'] if w in r.text])
-              except Exception as e:
-                  print(str(e)[:180])
-          urls=['https://codeforhodogaya.github.io/green-rail-belt/','https://narusedai1234.com/','https://narusedai1234.com/archives/5419']
-          urls+=re.findall(r"https://[^']+",open('app.js').read().split('const cafeDetails =')[1].split('function cafesAt')[0])
-          with concurrent.futures.ThreadPoolExecutor(4) as pool:
-              list(pool.map(check,urls))
+          python -m pip install -q playwright
+          python - https://codeforhodogaya.github.io/green-rail-belt/ <<'PY'
+          import sys,shutil
+          from playwright.sync_api import sync_playwright
+          url=sys.argv[1]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--no-sandbox'])
+           for w in (1366,390):
+            p=b.new_page(viewport=dict(width=w,height=850),has_touch=w<500)
+            errors=[]
+            p.on('pageerror',lambda e:errors.append(str(e)))
+            r=p.goto(url,wait_until="networkidle")
+            print(w,r.status,p.title(),errors,flush=True)
+            assert r.ok and 'places-2' in p.content()
+            p.set_default_timeout(4000)
+            body=p.locator('body').inner_text()
+            assert all(x not in body for x in ['この駅から考えること','構想の流れと橋本の役割'])
+            print(p.locator('.map-header h2').evaluate('e=>[getComputedStyle(e).color,getComputedStyle(e).fontSize,getComputedStyle(e).fontWeight]'))
+            assert p.locator('#news-error').is_hidden()
+            def click(el):
+             el.tap() if w<500 else el.click()
+            for el in p.locator('#cafe-news-list li > a').all():
+             name=el.inner_text()
+             click(el)
+             p.wait_for_function("n=>document.activeElement.id==='cafe-detail' && document.querySelector('#cafe-name').textContent===n",arg=name)
+             print(name,p.url,p.locator('#cafe-name').bounding_box()['y'],flush=True)
+             assert 60<p.locator('#cafe-name').bounding_box()['y']<800
+            for el in p.locator('[data-map-node^="station-"]').all():
+             el.press('Enter')
+             assert p.locator('#station-area').inner_text()
+             assert p.locator('[data-station][aria-pressed=true]').get_attribute('data-station')==el.get_attribute('data-map-node')[8:]
+            sites=[]
+            for el in p.locator('.network-places [data-cafe]').all():
+             click(el)
+             assert el.inner_text()==p.locator('#cafe-name').inner_text()
+             a=p.locator('#cafe-sources a').get_by_text('公式サイト',exact=True)
+             if a.count():sites.append(a.get_attribute('href'))
+            print('official',sites)
+            assert len(sites)==5
+            for el in p.locator('#cafe-news-list span a').all():
+             assert el.get_attribute('target')=='_blank' and el.get_attribute('href').startswith('https://')
+            with p.expect_popup(timeout=20000) as popup:
+             click(p.locator('#cafe-news-list span a').first)
+            page=popup.value
+            if url.startswith('https'):
+             page.wait_for_load_state('domcontentloaded')
+             print(page.url,page.title())
+             assert '軒先掲示板' in page.title()
+            assert not errors,errors
+            print('PASS',w,flush=True)
+            p.close()
           PY
