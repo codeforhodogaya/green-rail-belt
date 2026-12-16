@@ -368,7 +368,7 @@ async function loadNews(){
   }
 
   function renderLatestCafeNews(items){
-    const latest=$('cafe-news-list');
+    const rows=document.createDocumentFragment();
     const remaining=new Set(cafeNames);
     // 公開条件を満たす日付降順の一覧から、各サードプレイスの最初の1件を掲載する。
     for(const item of items){
@@ -380,13 +380,14 @@ async function loadNews(){
       const summary=document.createElement('span');
       appendNewsContent(summary,item,item.title);
       row.append(time,item.location,summary);
-      latest.append(row);
+      rows.append(row);
     }
-    $('cafe-news').hidden=!latest.childElementCount;
+    if(!rows.childElementCount) throw new Error('No publishable cafe news');
+    $('cafe-news-list').replaceChildren(rows);
   }
 
   try {
-    const response=await fetch('news.json');
+    const response=await fetch('news.json?v=latest-news-1',{cache:'no-cache'});
     if(!response.ok) throw new Error(response.status);
     const items=(await response.json()).filter(isPublishable).sort((a,b)=>b.date.localeCompare(a.date));
     renderLatestCafeNews(items);
