@@ -95,7 +95,7 @@ html{scroll-behavior:auto}.geo-scroll{scroll-behavior:auto}.map-point .map-dot{a
 #cafe-news time,#cafe-news a{color:#246346}
 #cafe-news a{text-decoration:underline;text-underline-offset:3px}
 #news label{max-width:100%;font-size:.9rem;font-weight:700}
-#news-filter{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #86a996;border-radius:8px;color:var(--ink);background:white;font-size:1rem}
+#news select{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #86a996;border-radius:8px;color:var(--ink);background:white;font-size:1rem}
 #news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow-wrap:anywhere}
 #news-list article{padding:20px;border:1px solid var(--line);border-radius:14px;background:#f5faf6}
 #news-list article div,#news-list a{font-size:.875rem;color:#246346;font-weight:700}
@@ -114,17 +114,19 @@ html{scroll-behavior:auto}.geo-scroll{scroll-behavior:auto}.map-point .map-dot{a
 .place-actions a,.calendar-panel a{text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:.92rem}
 .calendar-panel{background:var(--paper);padding:20px;border-radius:var(--radius)}
 .calendar-panel iframe{display:block;width:100%;height:clamp(420px,70vh,720px);border:0}
-#join{border:0;cursor:pointer}
-#join[hidden]{display:none}
-#progress{width:100%;accent-color:var(--green)}
-#spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin-top:18px}
-#spots button{display:flex;align-items:center;justify-content:space-between;padding:15px;border:1px solid var(--green);border-radius:12px;background:white;color:var(--green);font-weight:700;cursor:pointer}
-#spots span{font-size:.84rem}
-#spots button:enabled:hover{background:var(--paper)}
-#spots button:disabled{background:var(--dark);color:var(--lime);cursor:default;opacity:1}
 @media(max-width:480px){
   .nav-inner nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 10px}
   html{scroll-padding-top:120px}
 }
 
 .map-transfer{font-size:17px;font-weight:600;fill:#315c50}
+
+#news .section-head{display:flex;flex-wrap:wrap;gap:14px}
+#news label{min-width:0;max-width:100%}
+#news select{max-width:100%}
+#count{margin:12px 0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.badges span{font-size:.84rem;padding:4px 10px;border-radius:16px;background:#dceee2;color:#164c38}
+.badges span:first-child{background:#164c38;color:white}
+#source-list article{padding:20px 0;line-height:1.8}
+#source-list a{color:var(--green);text-decoration:underline}

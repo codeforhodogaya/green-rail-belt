@@ -17,7 +17,7 @@ const concepts = {
   origin:{
     status:'構想の原点',code:'地域の流れ / 2018',title:'GREEN LABEL',
     lead:'2018年のGREEN LABEL「一帯一路構想」が、GREEN RAIL BELTの原点。',
-    body:'鉄道沿線を軸に地域を捉え、離れた拠点と生活圏を関係づける考え方を、居場所づくりの視点から再構成する。',
+    body:'鉄道沿線を軸に地域を捉え、離れたサードプレイスと生活圏を関係づける考え方を、居場所づくりの視点から再構成する。',
     relation:'鉄道をつなぐ構想から、鉄道沿線の居場所と人をつなぐ構想へ。GREEN RAIL BELTでは橋本から関内までの9駅のネットワークに焦点を当てる。'
   },
   belt:{
@@ -30,7 +30,7 @@ const concepts = {
 const stations = [
   {name:'橋本',role:'Node01 / HUB構想',description:'GREEN RAIL BELTのHUBノードであり、宇宙つながり共同体の接点候補。橋本駅前のKANAGAWA Space Villageとの関係を検討する。ただし、施設の利用・協働は未確定。',question:'宇宙をきっかけとする交流と、地域の居場所ネットワークを無理なく接続できるか。'},
   {name:'町田',role:'地域ノード候補',description:'町田駅周辺もネットワークの対象に含め、自治体の境界を越えて居場所や人をつなぐ可能性を検討する。',question:'自治体を越えた緩やかな関係づくりは成立するか。'},
-  {name:'長津田',role:'地域ノード候補',description:'長津田駅周辺の既存の交流拠点や活動の場を探し、他の沿線ノードへの接続方法を検討する。',question:'沿線の複数地域をまたいだ交流の起点になれるか。'},
+  {name:'長津田',role:'地域ノード候補',description:'長津田駅周辺の既存のサードプレイスや活動の場を探し、他の沿線ノードへの接続方法を検討する。',question:'沿線の複数地域をまたいだ交流の起点になれるか。'},
   {name:'十日市場',role:'地域ノード候補',description:'十日市場駅周辺の生活圏にある居場所を探索し、中山や長津田などのノードとの情報交換の可能性を考える。',question:'隣接する生活圏で、活動や居場所を紹介し合えるか。'},
   {name:'中山',role:'スモールスタート候補',description:'中山周辺の既存の居場所を調べ、運営者の意向や使い方を確認する。地域の居場所をつなぐ小さなネットワーク実証の候補。',question:'異なる居場所の情報をつなぐと、人が次の場所を知り、訪れるきっかけが生まれるか。'},
   {name:'小机',role:'地域ノード候補',description:'小机駅周辺で日常生活に近い居場所や小規模な集まりを探し、緩やかな接続の可能性を考える。',question:'普段の暮らしの中にある場を無理なく見つけられるか。'},
@@ -54,31 +54,36 @@ const cafeDetails = {
   yorimichi: {
     name:'コミュニティカフェより道', area:'橋本駅', stations:[0],
     address:'相模原市緑区元橋本町2-33', hours:'火曜 13:30〜16:00',
+    category:'サードプレイス', tags:['カフェ','居場所'],
     intro:'元橋本町で火曜日に開かれる、世代や属性を超えて交流できる居場所です。',
     sources:[['相模原市社会福祉協議会・橋本地区','https://www.sagamihara-shakyo.or.jp/hashimoto/']]
   },
   makiba: {
     name:'まきばカフェ', area:'橋本駅', stations:[0],
     address:'相模原市中央区小山3-31-3',
-    intro:'赤ちゃんから高齢の方までくつろげる、小山のカフェです。橋本駅からの送迎も相談できます。',
+    category:'サードプレイス', tags:['カフェ','送迎相談'],
+    intro:'赤ちゃんから高齢の方までくつろげる、小山のサードプレイスです。橋本駅からの送迎も相談できます。',
     sources:[['まきばカフェの案内','https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7/']]
   },
   hidamari: {
     name:'陽だまりカフェ', area:'町田方面', stations:[1],
     address:'町田市成瀬台3-8-1', hours:'月〜金曜 9:00〜17:00',
-    intro:'町田市成瀬台で多世代が交流するコミュニティカフェです。「きんじょの本棚」があります。',
+    category:'サードプレイス', tags:['カフェ','多世代交流'],
+    intro:'町田市成瀬台で多世代が交流するサードプレイスです。「きんじょの本棚」があります。',
     sources:[['成瀬台・陽だまりカフェの案内','https://www.narusedai1234.com/shop/陽だまりカフェ/']]
   },
   minami: {
     name:'カフェ みなみ', area:'長津田駅', stations:[2],
     address:'横浜市緑区長津田町3016-1', hours:'月〜金曜 10:00〜15:00、日曜 10:00〜12:00',
+    category:'サードプレイス', tags:['カフェ','多世代交流'],
     intro:'長津田駅から徒歩13分。南長津田団地で、100円の飲み物を楽しみながら世代を超えて交流できる場です。',
     sources:[['みどりいっぽ・カフェ みなみ','https://www.midori-ippo.com/tenpo/tenpo-1153/']]
   },
   tama: {
     name:'TamaCafe', area:'中山駅', stations:[4],
     address:'横浜市緑区台村町186 1階',
-    intro:'中山駅から徒歩4分。かつての寿司店「玉寿司」から一文字を受け継ぎ、2023年からは曜日ごとに異なるカフェが店をシェアしています。',
+    category:'サードプレイス', tags:['カフェ','曜日別運営'],
+    intro:'中山駅から徒歩4分。かつての寿司店「玉寿司」から一文字を受け継ぎ、2023年からは曜日ごとに異なる運営者がスペースをシェアしています。',
     sources:[
       ['TamaCafe・アクセス','https://tamacafe-nakayama.jimdofree.com/access/'],
       ['紹介文の出典','https://tama-cafe-nakayama.jimdofree.com/']
@@ -87,6 +92,7 @@ const cafeDetails = {
   lemon: {
     name:'多世代交流カフェ レモンの庭', area:'中山駅', stations:[4],
     address:'横浜市緑区中山5-4-7',
+    category:'サードプレイス', tags:['カフェ','居場所'],
     intro:'中山駅から徒歩9分。赤ちゃんも障がいのある子もふらっと立ち寄れる、多世代の居場所です。',
     sources:[['レモンの庭の案内','https://flatgarden-yokohama.com/lemongarden/']]
   },
@@ -94,19 +100,30 @@ const cafeDetails = {
     name:'ぷらっとkiricafe', area:'霧が丘', stations:[3,4],
     address:'横浜市緑区霧が丘3-26-1 霧が丘グリーンタウン商店街 205号室',
     operator:'NPO法人霧が丘ぷらっとほーむ', hours:'月・火・木・金曜 9:30〜16:00、土曜 7:00〜9:00',
-    intro:'2023年1月に霧が丘グリーンタウン内にオープンした地域コミュニティカフェです。世代や国籍を超えて人が集います。',
+    category:'サードプレイス', tags:['カフェ','多世代交流'],
+    intro:'2023年1月に霧が丘グリーンタウン内にオープンした地域のサードプレイスです。世代や国籍を超えて人が集います。',
     sources:[['霧が丘ぷらっとほーむ・カフェの案内','https://kirigaokaplatform.com/cafe/']]
   },
   nostalgia: {
     name:'町カフェ城郷ノスタルジア', area:'小机駅', stations:[5],
     address:'横浜市港北区鳥山町1013', operator:'一般社団法人 居場所づくり濱なかま',
-    intro:'2024年1月にオープンした町カフェです。シニアサロン「とりやまの郷」を運営し、地域の団体と一緒にイベントを開いています。',
+    category:'サードプレイス', tags:['カフェ','シニアサロン'],
+    intro:'2024年1月にオープンしたサードプレイスです。シニアサロン「とりやまの郷」を運営し、地域の団体と一緒にイベントを開いています。',
     sources:[
       ['横浜市港北区の案内','https://www.city.yokohama.lg.jp/kohoku/kusei/kohoku-press/20221130_jonof.html'],
       ['紹介文・所在地の出典','https://machi-ful.net/archives/group/87']
     ]
   }
 };
+const categories=['サードプレイス','イベント・集まり','お知らせ','情報源'];
+const sourceRegistry=[{
+  category:'情報源', tags:['コミュニティカフェ','居場所','イベント・セミナー','全国ネットワーク'],
+  title:'全国コミュニティカフェ・ネットワーク（コミカフェ・ネット）',
+  body:'公益社団法人長寿社会文化協会（WAC）が運営するブログ。地域の「たまり場」「居場所」であるコミュニティカフェの情報を交換し、ゆるやかな全国ネットワークづくりを目指しています。イベント・セミナー情報、コミカフェ紹介、講座案内を掲載しています。',
+  sourceUrl:'https://blog.canpan.info/com-cafe/'
+}];
+
+const sources=sourceRegistry.map(item=>({category:'情報源',tags:[],...item}));
 function cafesAt(index) {
   return Object.keys(cafeDetails).filter(id=>cafeDetails[id].stations.includes(index));
 }
@@ -162,7 +179,7 @@ function renderMapSelection(key) {
     data={
       name:cafe.name, code:cafe.area,
       description:cafe.intro,
-      color:'#ce752c',href:'#cafe-detail',link:'カフェの詳細を見る'
+      color:'#ce752c',href:'#cafe-detail',link:'サードプレイスの詳細を見る'
     };
   }else if(station){
     const names=cafesAt(index).map(id=>cafeLabel(cafeDetails[id]));
@@ -379,7 +396,7 @@ async function loadNews(){
   function renderLatestCafeNews(items){
     const latest=$('cafe-news-list');
     const remaining=new Set(cafeNames);
-    // 公開条件を満たす日付降順の一覧から、各店の最初の1件を掲載する。
+    // 公開条件を満たす日付降順の一覧から、各サードプレイスの最初の1件を掲載する。
     for(const item of items){
       if(!remaining.delete(item.location)) continue;
       const row=document.createElement('li');
@@ -395,28 +412,79 @@ async function loadNews(){
     $('cafe-news').hidden=!latest.childElementCount;
   }
 
-  function render(items){
-    list.replaceChildren();
-    for(const item of items){
-      if(filter.value && item.location!==filter.value) continue;
-      const article=document.createElement('article');
-      const time=document.createElement('time');
-      time.dateTime=item.date;
-      time.textContent=item.date;
+  const category=$('category');
+  const tag=$('tag');
+  for(const value of categories) category.add(new Option(value,value));
+
+  function card(item){
+    const article=document.createElement('article');
+    const badges=document.createElement('div');
+    badges.className='badges';
+    for(const label of [item.category,...item.tags]){
+      const badge=document.createElement('span');
+      badge.textContent=label;
+      badges.append(badge);
+    }
+    article.append(badges);
+    if(item.location){
       const meta=document.createElement('div');
-      meta.append(time,'　',item.location,item.category?' ｜ '+item.category:'');
-      const title=document.createElement('h3');
-      title.textContent=item.title;
-      const body=document.createElement('p');
-      body.textContent=item.body;
+      if(item.date){
+        const time=document.createElement('time');
+        time.dateTime=item.date;
+        time.textContent=item.date;
+        meta.append(time,'　');
+      }
+      meta.append(item.area || item.location);
+      article.append(meta);
+    }
+    const title=document.createElement('h3');
+    title.textContent=item.title;
+    const body=document.createElement('p');
+    body.textContent=item.body;
+    article.append(title,body);
+    if(item.placeId){
+      const button=document.createElement('button');
+      button.className='text-button';
+      button.textContent='詳細を見る';
+      button.setAttribute('aria-label',item.title+'の詳細を見る');
+      button.onclick=()=>selectMapPoint('cafe-'+item.placeId);
+      article.append(button);
+    }else{
       const link=document.createElement('a');
       link.href=item.sourceUrl;
-      link.textContent='出典：'+(item.sourceName || new URL(item.sourceUrl).hostname);
-      article.append(meta,title,body);
-      if(new URL(link.href).hostname!=='github.com') article.append(link);
-      list.append(article);
+      link.textContent=item.category==='情報源'?'ブログを開く':'出典：'+(item.sourceName || new URL(item.sourceUrl).hostname);
+      article.append(link);
     }
-    if(!list.childElementCount) list.textContent='現在、この拠点のお知らせはありません。';
+    return article;
+  }
+
+  $('source-list').replaceChildren(...sources.map(card));
+  const places=Object.entries(cafeDetails).map(([placeId,place])=>({
+    category:'サードプレイス',tags:[],...place,placeId,
+    location:place.name,title:place.name,body:place.intro
+  }));
+
+  function render(items){
+    // 旧形式のうち、イベントの案内と確認できた記事だけを分類する。
+    const news=items.map(item=>{
+      const event=(item.location==='ぷらっとkiricafe' && item.title==='kiricafeカレンダー2026年12月')
+        || (item.location==='KANAGAWA Space Village' && item.title==='2026年9月・10月開催のイベント');
+      return {category:event?'イベント・集まり':'お知らせ',tags:event?['開催案内']:[],...item};
+    });
+    const entries=[...news,...places,...sources];
+    const tags=new Set(entries.flatMap(item=>item.tags));
+    for(const value of tags) tag.add(new Option(value,value));
+
+    function update(){
+      const matches=entries.filter(item=>
+        (!filter.value || item.location===filter.value) &&
+        (!category.value || category.value===item.category) &&
+        (!tag.value || item.tags.includes(tag.value)));
+      list.replaceChildren(...matches.map(card));
+      $('count').textContent=matches.length?matches.length+'件 / 全'+entries.length+'件':'0件：該当する情報はありません。';
+    }
+    for(const control of [filter,category,tag]) control.addEventListener('change',update);
+    update();
   }
 
   try {
@@ -424,11 +492,11 @@ async function loadNews(){
     if(!response.ok) throw new Error(response.status);
     const items=(await response.json()).filter(isPublishable).sort((a,b)=>b.date.localeCompare(a.date));
     renderLatestCafeNews(items);
-    filter.addEventListener('change',()=>render(items));
     render(items);
   } catch {
-    filter.disabled=true;
-    list.textContent='お知らせを読み込めませんでした。時間をおいて再度お試しください。';
+    render([]);
+    $('news-error').hidden=false;
+
   }
 }
 loadNews();
@@ -443,63 +511,3 @@ function mountCalendar(panel) {
   panel.replaceChildren(frame);
 }
 document.querySelectorAll('[data-calendar]').forEach(mountCalendar);
-
-const spots=stations.map(({name})=>({id:'station:'+name,label:name+'駅'}));
-const rallyKey='green-rail-belt:rally:v1';
-
-function readRally(){
-  try {
-    const saved=JSON.parse(localStorage.getItem(rallyKey));
-    if(saved?.joined===true && Array.isArray(saved.stamps)){
-      return {joined:true,stamps:new Set(spots.filter(s=>saved.stamps.includes(s.id)).map(s=>s.id))};
-    }
-  } catch {
-    $('storage-warning').hidden=false;
-  }
-  return {joined:false,stamps:new Set()};
-}
-
-const rally=readRally();
-function saveRally(){
-  try {
-    localStorage.setItem(rallyKey,JSON.stringify({joined:rally.joined,stamps:[...rally.stamps]}));
-    $('storage-warning').hidden=true;
-  } catch {
-    $('storage-warning').hidden=false;
-  }
-  renderRally();
-}
-
-function collectStamp(id){
-  if(!rally.joined || rally.stamps.has(id) || !spots.some(s=>s.id===id)) return;
-  rally.stamps.add(id);
-  saveRally();
-}
-
-function renderRally(){
-  $('join').hidden=rally.joined;
-  $('collection').hidden=!rally.joined;
-  const count=rally.stamps.size;
-  $('progress').max=spots.length;
-  $('progress').value=count;
-  $('progress-label').textContent=count+' / '+spots.length+' 駅'+(count===spots.length?'　全駅達成！':'');
-  for(const button of $('spots').children){
-    button.disabled=rally.stamps.has(button.dataset.spot);
-    button.lastElementChild.textContent=button.disabled?'✓ 取得済み':'スタンプを押す';
-  }
-}
-
-for(const spot of spots){
-  const button=document.createElement('button');
-  button.type='button';
-  button.dataset.spot=spot.id;
-  button.append(spot.label,document.createElement('span'));
-  button.addEventListener('click',()=>collectStamp(spot.id));
-  $('spots').append(button);
-}
-$('join').addEventListener('click',()=>{
-  rally.joined=true;
-  saveRally();
-  $('spots').firstElementChild.focus({preventScroll:true});
-});
-renderRally();

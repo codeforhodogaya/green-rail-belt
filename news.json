@@ -1,14 +1,18 @@
 [
   {
     "location": "サイト更新",
+    "category": "お知らせ",
+    "tags": ["地図"],
     "date": "2026-12-15",
-    "title": "カフェ8店の店舗位置を地図に反映",
-    "body": "5店の座標を追加し、地図上の橙の丸で全8店の位置を確認できるようにしました。",
+    "title": "サードプレイス8件の位置を地図に反映",
+    "body": "5件の座標を追加し、地図上の橙の丸で全8件の位置を確認できるようにしました。",
     "sourceName": "GitHub",
     "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/map-coordinates.json"
   },
   {
     "location": "サイト更新",
+    "category": "お知らせ",
+    "tags": ["乗り換え"],
     "date": "2026-12-15",
     "title": "9駅の乗り換え路線を掲載",
     "body": "橋本から関内までの路線を、駅一覧や地図の詳細に掲載しました。",
@@ -17,17 +21,21 @@
   },
   {
     "location": "サイト更新",
+    "category": "お知らせ",
+    "tags": ["掲載情報"],
     "date": "2026-12-15",
-    "title": "沿線のカフェを6店追加",
-    "body": "新たに6店を紹介し、掲載店舗は合計8店になりました。",
+    "title": "沿線のサードプレイスを6件追加",
+    "body": "新たに6件を紹介し、掲載数は合計8件になりました。",
     "sourceName": "GitHub",
     "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/README.md"
   },
   {
     "location": "サイト更新",
+    "category": "お知らせ",
+    "tags": ["掲載情報"],
     "date": "2026-12-15",
-    "title": "沿線のカフェを実名で紹介",
-    "body": "地域の居場所を探せるよう、店名や住所、紹介情報を出典とともに掲載しました。",
+    "title": "沿線のサードプレイスを実名で紹介",
+    "body": "地域の居場所を探せるよう、名称や住所、紹介情報を出典とともに掲載しました。",
     "sourceName": "GitHub",
     "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/README.md"
   },
