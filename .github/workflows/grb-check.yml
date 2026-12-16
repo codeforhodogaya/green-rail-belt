@@ -19,6 +19,8 @@ jobs:
               try:
                   r=requests.get(url,timeout=15)
                   r.encoding='utf-8'
+                  if "machi-ful.net" in url:
+                      print("nostalgia",re.findall(r".{0,30}ノスタルジア.{0,50}",r.text)[:3],re.findall(r'href="(https?://[^"]+)"',r.text)[-20:])
                   print(r.status_code,r.url,re.findall(r'<title[^>]*>(.*?)</title>',r.text,re.S)[:1], [w for w in ['陽だまり','この駅から考えること','構想の流れと橋本の役割','公式サイト','latest-news-1','まきば','レモンの庭','kiricafe','TamaCafe'] if w in r.text])
               except Exception as e:
                   print(str(e)[:180])
