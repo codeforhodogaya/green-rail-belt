@@ -7,10 +7,11 @@ const concepts = {
     relation:'宇宙の交流・学びを継続する接点として、橋本のKANAGAWA Space Villageとの関わりを構想している。施設との公式な連携は未確定。'
   },
   hub:{
+    destination:'ミウィ橋本 相模原市緑区',
     status:'既存施設＋接点構想',code:'SPACE × COMMUNITY / NODE01',title:'KANAGAWA Space Village',
     lead:'神奈川県が2025年12月23日に開設した宇宙関連企業等の交流拠点。橋本駅前のミウィ橋本2階にある。',
     body:'県の拠点は、宇宙関連企業・団体等の交流と共創を促進する施設。GREEN RAIL BELTでは接点のNode01/HUB、宇宙つながり共同体では宇宙の活動を育てる接点候補として位置づけたい。施設利用や連携の可能性は運営側と確認する必要がある。',
-    relation:'二つの構想の交差点。宇宙関連活動と地域の居場所ネットワークを、橋本で接続できるかを今後検証する。県の承認・協定・利用確定を示すものではない。',
+    relation:'二つの構想の交差点。宇宙関連活動と地域の居場所ネットワークを、橋本でつなぐ構想。県の承認・協定・利用確定を示すものではない。',
     source:['神奈川県公式案内（利用対象・登録条件等）','https://www.pref.kanagawa.jp/osirase/0604/spacevillage/index.html']
   },
   origin:{
@@ -37,7 +38,17 @@ const stations = [
   {name:'横浜',role:'地域ノード候補',description:'横浜駅周辺で、沿線の他地域から来る人が立ち寄れる交流の場や既存の活動を調べる。',question:'他の地域へ向かう人の入口となれるか。'},
   {name:'関内',role:'起点ノード',description:'GREEN RAIL BELTの起点。関内周辺の既存の居場所を発見し、地域を訪れる人とそこで活動する人をつなぐ可能性を調べる。',question:'地域活動の情報を他の沿線ノードに共有できるか。'}
 ];
-const stationBasics = {"橋本": {"area": "神奈川県相模原市緑区", "lines": "JR横浜線・相模線、京王相模原線、リニア（神奈川県駅・建設中）", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.keio.co.jp/train/station/ko45_hashimoto/"]]}, "町田": {"area": "東京都町田市", "lines": "JR横浜線、小田急小田原線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.odakyu.jp/station/machida/"]]}, "長津田": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、東急田園都市線・こどもの国線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/nagatsuta/station/"]]}, "十日市場": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "中山": {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、横浜市営地下鉄グリーンライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}, "小机": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}, "新横浜": {"area": "神奈川県横浜市港北区", "lines": "JR横浜線・東海道新幹線、横浜市営地下鉄ブルーライン、東急新横浜線・相鉄新横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/shin-yokohama/station/"]]}, "横浜": {"area": "神奈川県横浜市西区", "lines": "JR各線、東急東横線、京急本線、相鉄本線、横浜市営地下鉄ブルーライン、みなとみらい線", "sources": [["JR東日本・駅情報", "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"], ["JR東日本・路線案内", "https://www.jreast.co.jp/estation/stations/1638.html"], ["東急・乗換路線案内", "https://www.tokyu.co.jp/area/yokohama/station/"]]}, "関内": {"area": "神奈川県横浜市中区", "lines": "JR根岸線、横浜市営地下鉄ブルーライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}};
+const stationBasics = {
+  橋本: {"area": "神奈川県相模原市緑区", "lines": "JR横浜線・相模線、京王相模原線。建設中（乗換不可）：リニア中央新幹線「神奈川県駅（仮称）」", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.keio.co.jp/train/station/ko45_hashimoto/"]]},
+  町田: {"area": "東京都町田市", "lines": "JR横浜線、小田急小田原線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.odakyu.jp/station/machida/"]]},
+  長津田: {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、東急田園都市線・こどもの国線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/nagatsuta/station/"]]},
+  十日市場: {"area": "神奈川県横浜市緑区", "lines": "JR横浜線（他路線への乗り換えなし）", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]},
+  中山: {"area": "神奈川県横浜市緑区", "lines": "JR横浜線、横浜市営地下鉄グリーンライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]},
+  小机: {"area": "神奈川県横浜市港北区", "lines": "JR横浜線（他路線への乗り換えなし）", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]},
+  新横浜: {"area": "神奈川県横浜市港北区", "lines": "JR横浜線・東海道新幹線、横浜市営地下鉄ブルーライン、東急新横浜線・相鉄新横浜線", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.tokyu.co.jp/area/shin-yokohama/station/"]]},
+  横浜: {"area": "神奈川県横浜市西区", "lines": "JR東海道線・横須賀線・京浜東北線・根岸線・湘南新宿ライン（横浜線・上野東京ライン直通あり）、東急東横線、京急本線、相鉄本線、横浜市営地下鉄ブルーライン、みなとみらい線", "sources": [["JR東日本・駅情報", "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"], ["JR東日本・路線案内", "https://www.jreast.co.jp/estation/stations/1638.html"], ["東急・乗換路線案内", "https://www.tokyu.co.jp/area/yokohama/station/"]]},
+  関内: {"area": "神奈川県横浜市中区", "lines": "JR根岸線（京浜東北線・横浜線直通あり）、横浜市営地下鉄ブルーライン", "sources": [["JR東日本・所在地／路線資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"], ["鉄道事業者の駅・路線案内", "https://www.city.yokohama.lg.jp/kotsu/sub/norikata/eki.html"]]}
+};
 const cafeDetails = {
   yorimichi: {
     name:'コミュニティカフェより道', area:'橋本駅', stations:[0],
@@ -116,6 +127,30 @@ const mapSpecial = {
   kanagawa:{name:'神奈川県駅（仮称）',code:'リニア中央新幹線（計画）',description:'橋本駅に近接する計画駅。広域交通とGREEN RAIL BELTの接点となる可能性。',color:'#f0b971',href:'#route',link:'橋本HUBの詳細を見る'},
   shinosaka:{name:'新大阪',code:'リニア中央新幹線（計画）',description:'将来の大阪側の接続先として描いた構想上の地点。中間駅は省略。',color:'#f0b971'}
 };
+function renderActions(container,key,destination) {
+  container.replaceChildren();
+  if(destination){
+    const route=document.createElement('a');
+    route.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destination);
+    route.textContent='Google マップで経路を見る';
+    route.target='_blank';
+    route.rel='noopener noreferrer';
+    container.append(route);
+  }
+  if(!key) return;
+  const back=document.createElement('a');
+  back.href='#interactive-map';
+  back.textContent='地図で位置を見る';
+  back.addEventListener('click',event=>{
+    event.preventDefault();
+    renderMapSelection(key);
+    const point=mapPoints.find(node=>node.dataset.mapNode===key);
+    point.focus({preventScroll:true});
+    point.scrollIntoView({block:'center',inline:'center'});
+  });
+  container.append(back);
+}
+
 function renderMapSelection(key) {
   const point=mapPoints.find(node=>node.dataset.mapNode===key); if(!point) return;
   const cafe=key.startsWith('cafe-')?cafeDetails[key.slice(5)]:null;
@@ -146,7 +181,12 @@ function renderMapSelection(key) {
   $('map-selection-name').textContent=data.name;
   $('map-selection-code').textContent=data.code;
   $('map-selection-description').textContent=data.description;
-  const link=$('map-selection-link');link.hidden=!data.href;
+  const link=$('map-selection-link');
+  link.onclick=()=>{
+    if(station) selectStation(index,false);
+    if(cafe) selectMapPoint(key);
+    if(key==='space') selectConcept('consortium',false);
+  };link.hidden=!data.href;
   if(data.href){link.setAttribute('href',data.href);link.textContent=data.link;}
 }
 function selectMapPoint(key){
@@ -185,6 +225,7 @@ function selectConcept(key,syncMap=true) {
   $('concept-relation').textContent=item.relation;
   const source=$('concept-source'); source.replaceChildren();
   if(item.source){const link=document.createElement('a');link.textContent=item.source[0];link.href=item.source[1];link.target='_blank';link.rel='noopener noreferrer';link.className='source-link';source.append(link);}
+  renderActions($('concept-actions'),key==='hub'?'station-0':key==='consortium'?'space':null,item.destination);
   if(syncMap&&key==='consortium')renderMapSelection('space');
   if(syncMap&&key==='hub'){selectStation(0,false);renderMapSelection('station-0');}
 }
@@ -209,6 +250,7 @@ function renderCafe(id) {
   $('cafe-hours').textContent=cafe.hours||'';
   $('cafe-operator-row').hidden=!cafe.operator;
   $('cafe-operator').textContent=cafe.operator||'';
+  renderActions($('cafe-actions'),'cafe-'+id,cafe.address);
   renderSources('cafe-sources',cafe.sources);
 }
 
@@ -217,6 +259,7 @@ function selectStation(index,syncMap=true,cafeId) {
   stationButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.station)===index)));
   $('station-code').textContent='NODE '+String(index+1).padStart(2,'0');
   $('station-name').textContent=item.name;renderStationFacts(item.name);
+  renderActions($('station-actions'),'station-'+index,stationBasics[item.name].area+' '+item.name+'駅');
   $('station-role').textContent=item.role;
   $('station-description').textContent=item.description;
   const ids=cafesAt(index);
@@ -232,7 +275,7 @@ function selectStation(index,syncMap=true,cafeId) {
     places.append(button);
   });
   renderCafe(cafeId||ids[0]);
-  $('station-question').textContent='検証の問い：'+item.question;
+  $('station-question').textContent=item.question;
   $('hub-link').hidden=item.name!=='橋本';
   if(syncMap)renderMapSelection('station-'+index);
 }
@@ -289,7 +332,8 @@ selectStation(4);
 async function loadNews(){
   const filter=$('news-filter');
   const list=$('news-list');
-  const locations=['サイト更新','KANAGAWA Space Village',...Object.values(cafeDetails).map(cafe=>cafe.name)];
+  const cafeNames=Object.values(cafeDetails).map(cafe=>cafe.name);
+  const locations=['サイト更新','KANAGAWA Space Village',...cafeNames];
   for(const name of locations) filter.add(new Option(name,name));
 
   function isPublishable(item){
@@ -300,6 +344,25 @@ async function loadNews(){
       return ['https:','http:'].includes(new URL(item.sourceUrl).protocol)
         && new Date(item.date).toISOString().slice(0,10)===item.date;
     } catch { return false; }
+  }
+
+  function renderLatestCafeNews(items){
+    const latest=$('cafe-news-list');
+    const remaining=new Set(cafeNames);
+    // 公開条件を満たす日付降順の一覧から、各店の最初の1件を掲載する。
+    for(const item of items){
+      if(!remaining.delete(item.location)) continue;
+      const row=document.createElement('li');
+      const time=document.createElement('time');
+      time.dateTime=item.date;
+      time.textContent=item.date;
+      const link=document.createElement('a');
+      link.href=item.sourceUrl;
+      link.textContent=item.title+'（出典：'+(item.sourceName || new URL(item.sourceUrl).hostname)+'）';
+      row.append(time,item.location,link);
+      latest.append(row);
+    }
+    $('cafe-news').hidden=!latest.childElementCount;
   }
 
   function render(items){
@@ -319,7 +382,8 @@ async function loadNews(){
       const link=document.createElement('a');
       link.href=item.sourceUrl;
       link.textContent='出典：'+(item.sourceName || new URL(item.sourceUrl).hostname);
-      article.append(meta,title,body,link);
+      article.append(meta,title,body);
+      if(new URL(link.href).hostname!=='github.com') article.append(link);
       list.append(article);
     }
     if(!list.childElementCount) list.textContent='現在、この拠点のお知らせはありません。';
@@ -329,6 +393,7 @@ async function loadNews(){
     const response=await fetch('news.json');
     if(!response.ok) throw new Error(response.status);
     const items=(await response.json()).filter(isPublishable).sort((a,b)=>b.date.localeCompare(a.date));
+    renderLatestCafeNews(items);
     filter.addEventListener('change',()=>render(items));
     render(items);
   } catch {
@@ -337,3 +402,74 @@ async function loadNews(){
   }
 }
 loadNews();
+
+const CALENDAR_EMBED_URL = '';
+function mountCalendar(panel) {
+  if(!CALENDAR_EMBED_URL) return;
+  const frame=document.createElement('iframe');
+  frame.title='GREEN RAIL BELT 沿線の予定';
+  frame.loading='lazy';
+  frame.src=CALENDAR_EMBED_URL;
+  panel.replaceChildren(frame);
+}
+document.querySelectorAll('[data-calendar]').forEach(mountCalendar);
+
+const spots=stations.map(({name})=>({id:'station:'+name,label:name+'駅'}));
+const rallyKey='green-rail-belt:rally:v1';
+
+function readRally(){
+  try {
+    const saved=JSON.parse(localStorage.getItem(rallyKey));
+    if(saved?.joined===true && Array.isArray(saved.stamps)){
+      return {joined:true,stamps:new Set(spots.filter(s=>saved.stamps.includes(s.id)).map(s=>s.id))};
+    }
+  } catch {
+    $('storage-warning').hidden=false;
+  }
+  return {joined:false,stamps:new Set()};
+}
+
+const rally=readRally();
+function saveRally(){
+  try {
+    localStorage.setItem(rallyKey,JSON.stringify({joined:rally.joined,stamps:[...rally.stamps]}));
+    $('storage-warning').hidden=true;
+  } catch {
+    $('storage-warning').hidden=false;
+  }
+  renderRally();
+}
+
+function collectStamp(id){
+  if(!rally.joined || rally.stamps.has(id) || !spots.some(s=>s.id===id)) return;
+  rally.stamps.add(id);
+  saveRally();
+}
+
+function renderRally(){
+  $('join').hidden=rally.joined;
+  $('collection').hidden=!rally.joined;
+  const count=rally.stamps.size;
+  $('progress').max=spots.length;
+  $('progress').value=count;
+  $('progress-label').textContent=count+' / '+spots.length+' 駅'+(count===spots.length?'　全駅達成！':'');
+  for(const button of $('spots').children){
+    button.disabled=rally.stamps.has(button.dataset.spot);
+    button.lastElementChild.textContent=button.disabled?'✓ 取得済み':'スタンプを押す';
+  }
+}
+
+for(const spot of spots){
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.spot=spot.id;
+  button.append(spot.label,document.createElement('span'));
+  button.addEventListener('click',()=>collectStamp(spot.id));
+  $('spots').append(button);
+}
+$('join').addEventListener('click',()=>{
+  rally.joined=true;
+  saveRally();
+  $('spots').firstElementChild.focus({preventScroll:true});
+});
+renderRally();

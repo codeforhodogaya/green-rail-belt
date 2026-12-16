@@ -48,3 +48,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Chromium の 1440×900 と 390×844（タッチ操作のエミュレーション）で、構想4項目、9駅、カフェ8件、SPACE、橋本からの構想への移動、概略地図の展開を確認します。
+
+## ポータルの設定
+
+- カレンダーは app.js の `CALENDAR_EMBED_URL` に、一般公開したカレンダーの埋め込み用 HTTPS URL（iframe の src の値）を設定します。空文字ではお知らせへの案内を表示します。共通の表示先は `[data-calendar]` です。
+- 経路は renderActions で Google マップの目的地を指定します。駅は stationBasics の所在地と駅名、カフェは cafeDetails の住所、KANAGAWA Space Village は concepts.hub.destination の入居施設を使用します。
+- スタンプは stations から生成する spots の ID を使います。参加状態と取得 ID を localStorage の `green-rail-belt:rally:v1` に保存します。駅名変更時は旧 ID を維持するか移行してください。保存できない環境ではページ内のみ有効です。自己申告式で、訪問証明には使えません。認証や QR 導入時は collectStamp で取得可否をサーバーに問い合わせ、readRally と saveRally の保存先を変更します。
+- 路線の照合資料は [TrainLCD StationAPI の駅・路線データ](https://github.com/TrainLCD/StationAPI/tree/bc5c30c26e8ddf0efb7c82a4749cb3d2dd974560/data) です。十日市場と小机は横浜線のみです。橋本付近の建設中の駅は営業路線とは区別しています。

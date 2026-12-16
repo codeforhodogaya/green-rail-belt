@@ -88,6 +88,12 @@ html{scroll-behavior:auto}.geo-scroll{scroll-behavior:auto}.map-point .map-dot{a
 .station-place{display:flex;flex-wrap:wrap;gap:8px 18px}
 
 #news{padding-bottom:0}
+#cafe-news{margin-bottom:28px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f5faf6}
+#cafe-news ul{list-style:none;padding:0;margin:10px 0 0}
+#cafe-news li{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 0;font-weight:700;overflow-wrap:anywhere}
+#cafe-news li+li{border-top:1px solid var(--line)}
+#cafe-news time,#cafe-news a{color:#246346}
+#cafe-news a{text-decoration:underline;text-underline-offset:3px}
 #news label{max-width:100%;font-size:.9rem;font-weight:700}
 #news-filter{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #86a996;border-radius:8px;color:var(--ink);background:white;font-size:1rem}
 #news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow-wrap:anywhere}
@@ -101,4 +107,22 @@ html{scroll-behavior:auto}.geo-scroll{scroll-behavior:auto}.map-point .map-dot{a
   #news-list{grid-template-columns:1fr}
   #news .section-head{flex-direction:column;align-items:stretch;gap:12px}
   .nav-inner nav{flex-wrap:wrap}
+}
+
+.nav-inner nav{flex-wrap:wrap}
+.place-actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
+.place-actions a,.calendar-panel a{text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:.92rem}
+.calendar-panel{background:var(--paper);padding:20px;border-radius:var(--radius)}
+.calendar-panel iframe{display:block;width:100%;height:clamp(420px,70vh,720px);border:0}
+#join{border:0;cursor:pointer}
+#join[hidden]{display:none}
+#progress{width:100%;accent-color:var(--green)}
+#spots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin-top:18px}
+#spots button{display:flex;align-items:center;justify-content:space-between;padding:15px;border:1px solid var(--green);border-radius:12px;background:white;color:var(--green);font-weight:700;cursor:pointer}
+#spots span{font-size:.84rem}
+#spots button:enabled:hover{background:var(--paper)}
+#spots button:disabled{background:var(--dark);color:var(--lime);cursor:default;opacity:1}
+@media(max-width:480px){
+  .nav-inner nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 10px}
+  html{scroll-padding-top:120px}
 }
