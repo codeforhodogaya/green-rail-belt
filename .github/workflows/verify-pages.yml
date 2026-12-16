@@ -1,0 +1,216 @@
+name: Verify published GREEN RAIL BELT
+on:
+  push:
+    branches: [verify/pages-10b1f45]
+permissions: {}
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check live Pages responses and rendered site
+        run: |
+          set -eu
+          python3 -m pip install -q playwright==1.55.0
+          python3 - <<'PYTEST'
+          base='https://codeforhodogaya.github.io/green-rail-belt/'
+          revision='10b1f45'
+          expected={'index.html': 'fb5aa9f05fc9ffeae25df0b9590ff628d4f32c4fa32f7759bf8841e9ed067517', 'app.js': '7ad3cadca120e50fad46666c3fb949a02c277b319a704a9da07b5e4a34384285', 'style.css': '7fc10341fe30d5b30df65d9a5cb0ce0d48a2606bdd98786cc564a95db2769ee4', 'area-map.png': 'f3e6d851c052e7e5728e3a563877453dd8cdcaf0b404355fc99a78d1f45cdf20', 'news.json': '19f416cf9f22b541ad3fa36e2c1aea0e133dccdafe8be1950f544e762872f303', 'map-coordinates.json': '6f09d28eb96403f860fe3b3a627d7ac8593ac194db6cb2122be5ae6cb6a272bb'}
+          from playwright.sync_api import sync_playwright
+          import hashlib, html, json, re, shutil, unicodedata, time, os
+          from urllib.parse import urljoin, urlparse, parse_qs
+          from pathlib import Path
+          terms=['宇宙つながり共同体','HUB構想','実証候補','起点','地域での検討項目','TamaCafe・アクセス','紹介文の出典','レモンの庭の案内','HUB']
+          variants=re.compile(r'宇宙つながり共同体|spacebridgeconsortium|TamaCafe・アクセス|紹介文の出典|レモンの庭の案内|(?<!git)hub|ハブ|起点|実証|候補|検討|ノード|node0?[1-9]|役割案|接点|構想探索|地域ネットワーク構想|共同体構想|回遊|地域の流れ|宇宙の流れ',re.I)
+          def clean(source,where):
+              src=re.sub(r'\s+','',unicodedata.normalize('NFKC',html.unescape(source)))
+              found=variants.search(src)
+              assert not found,(where,found.group() if found else '')
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def get_files(p,suffix):
+              print('Checking',base+suffix,flush=True)
+              downloaded={}
+              for name,d in expected.items():
+                  r=p.request.get(base+name+suffix,timeout=20000)
+                  print(name,r.status,digest(r.body()),flush=True)
+                  assert r.status==200 and digest(r.body())==d,name
+                  downloaded[name]=r.body()
+                  if not name.endswith('png'):
+                      clean(r.text(),name)
+              counts={t:sum(b.decode().count(t) for k,b in downloaded.items() if not k.endswith('png')) for t in terms}
+              print('PASS files match, literal counts',counts)
+              return json.loads(downloaded['map-coordinates.json'])
+          def verify_page(b,width,height,suffix,coords):
+              touch=width<500
+              p=b.new_page(viewport=dict(width=width,height=height),locale='ja-JP',has_touch=touch,is_mobile=touch,reduced_motion='reduce')
+              p.set_default_timeout(12000)
+              q=p.locator
+              errors=[]
+              responses={}
+              p.on('pageerror',lambda err: errors.append(str(err)))
+              p.on('response',lambda res:responses.update({res.url:res}))
+              def activate(loc):
+                  if touch: loc.tap()
+                  else: loc.click()
+              def audit():
+                  clean(p.content(),'DOM')
+                  issues=p.evaluate("""()=>{
+                    const failures=[];
+                    if(document.documentElement.scrollWidth>innerWidth+1) failures.push('overflow');
+                    const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
+                    if(new Set(ids).size!==ids.length) failures.push('duplicate id');
+                    for(const a of document.querySelectorAll('a:not([hidden] *)')){
+                      if(!a.getAttribute('href')) failures.push(a.outerHTML);
+                      if(!a.getAttribute('href'))continue; if(a.getAttribute('href').startsWith('#')){
+                        if(!document.getElementById(a.hash.slice(1))) failures.push(a.hash);
+                      }else if(a.origin!==location.origin && (a.protocol!=='https:' || a.target!=='_blank' || !a.relList.contains('noopener'))) failures.push(a.href);
+                    }
+                    for(const e of document.querySelectorAll('section,article,h1,h2,h3,h4,nav,button')) if(e.offsetWidth && !e.textContent.trim()) failures.push(e.outerHTML);
+                    for(const name of ['aria-labelledby','aria-describedby','aria-controls']) for(const e of document.querySelectorAll('['+name+']')) if(e.getAttribute(name).split(' ').some(id=>!ids.includes(id))) failures.push(e.outerHTML);
+                    return failures;
+                  }""")
+                  assert not issues,issues
+                  assert not errors,errors
+              def at(selector):
+                  p.wait_for_function("""s=>{const r=document.querySelector(s).getBoundingClientRect(); return r.top>=document.querySelector('.topbar').getBoundingClientRect().bottom-1 && r.top<innerHeight}""",arg=selector)
+              url=base+suffix
+              res=p.goto(url,wait_until='networkidle')
+              assert res.status==200 and digest(res.body())==expected['index.html'],url
+              print('GET',url,res.status,p.title(),width,height,flush=True)
+              audit()
+              assert '9駅' in p.title() and 'サードプレイス' in q('meta[name="description"]').get_attribute('content')
+              assert q('[data-map-node]').count()==17 and q('[data-station]').count()==9 and q('[data-cafe]').count()==8
+              assert q('.rail-places a').count()==8 and q('.map-transfer').count()==26
+              assert q('#news-error').is_hidden() and q('#cafe-news-list li').count()==3
+              assert 'どう見つける' in q('h1').inner_text() and 'INTERACTIVE MAP' in q('#interactive-map').inner_text()
+              assert q('#hero-map').is_visible()!=touch
+              assert q('nav a').count()==3
+              ax=p.context.new_cdp_session(p)
+              ax.send('Accessibility.enable')
+              nodes=ax.send('Accessibility.getFullAXTree')['nodes']
+              controls=[n for n in nodes if n.get('role',{}).get('value','').startswith('DisclosureTriangle')]
+              assert len(controls)==8
+              assert all(n.get('name',{}).get('value') for n in controls)
+              print('PASS accessible names for 8 facility controls',flush=True)
+              for a in q('nav a, .hero-actions a').all():
+                  activate(a)
+                  at(a.get_attribute('href'))
+              for file in ['app.js','style.css','news.json']:
+                  arr=[r for url,r in responses.items() if urlparse(url).path.endswith('/'+file)]
+                  assert arr and arr[-1].status==200 and digest(arr[-1].body())==expected[file],file
+              img=p.request.get(urljoin(base,q('.map-footer a').get_attribute('href')))
+              assert img.status==200 and digest(img.body())==expected['area-map.png']
+              assert p.evaluate("""async ()=>{const img=new Image();img.src=document.querySelector('.map-footer a').href;await img.decode();return [img.width,img.height]}""")==[2400,1980]
+              if not touch:
+                  assert q('#hero-map').aria_snapshot().count('- button')==17
+              for i,(name,lat,lon) in enumerate(coords['stations']):
+                  station=q(f'[data-station="{i}"]')
+                  point=q(f'[data-map-node="station-{i}"]')
+                  activate(station)
+                  assert q('#station-name').inner_text()==name+'駅'
+                  assert station.get_attribute('aria-pressed')=='true' and point.get_attribute('aria-pressed')=='true'
+                  assert q('#station-area').inner_text() and q('#station-lines').inner_text()
+                  assert point.locator('.geo-label').first.text_content()==f'{i+1:02} '+name
+                  assert name+'駅の詳細' in point.get_attribute('aria-label')
+                  assert float(point.get_attribute('data-lat'))==lat and float(point.get_attribute('data-lon'))==lon
+                  assert q('#village').is_visible()==(i==0)
+                  assert q('#station-place a').count()==[2,1,1,1,3,1,0,0,0][i]
+                  assert parse_qs(urlparse(q('#station-directions').get_attribute('href')).query)['destination']==[q('#station-area').inner_text()+' '+name+'駅']
+                  assert q('#station-detail').evaluate('(el)=>document.activeElement===el')
+                  at('#station-detail')
+                  audit()
+                  activate(q('#station-detail .map-return'))
+                  target=station if touch else point
+                  assert target.evaluate('(el)=>document.activeElement===el')
+                  target.press('Enter' if i%2==0 else 'Space')
+                  at('#station-detail')
+                  if not touch:
+                      activate(point.locator('.geo-label').first)
+                      at('#station-detail')
+                  assert q('#station-name').inner_text()==name+'駅'
+                  if i in (3,4):
+                      activate(q('#station-place a[href="#place-kiricafe"]'))
+                      p.wait_for_selector('#place-kiricafe[open]')
+                      assert q('#place-kiricafe summary').evaluate('(el)=>document.activeElement===el')
+              print('PASS 9 stations, transfer rows, coordinates, route links, shared facility, keyboard focus and return',flush=True)
+              official=0
+              for detail in q('[data-cafe]').all():
+                  id=detail.get_attribute('data-cafe')
+                  name=detail.locator('strong').inner_text()
+                  point=q(f'[data-map-node="cafe-{id}"]')
+                  rail=q(f'.rail-places a[href="#place-{id}"]')
+                  assert name in point.get_attribute('aria-label') and name in rail.text_content()
+                  if touch: activate(rail)
+                  else: activate(point.locator('.geo-label').first)
+                  p.wait_for_function('id=>document.getElementById(id).open',arg='place-'+id)
+                  summary=detail.locator('summary')
+                  assert summary.evaluate('(el)=>document.activeElement===el'),id
+                  assert detail.locator('dd').first.inner_text() and detail.locator('p').inner_text()
+                  address=detail.locator('dd').first.inner_text()
+                  official+=detail.locator('.official').count()
+                  assert detail.locator('.external:not(.official)').count()==1
+                  if detail.locator('.official').count():
+                      link=detail.locator('.official')
+                      assert name in link.inner_text() and '公式サイト' in link.inner_text()
+                      assert link.get_attribute('href').startswith('https://') and link.get_attribute('target')=='_blank'
+                  assert parse_qs(urlparse(detail.locator('.external:not(.official)').get_attribute('href')).query)['destination']==[address]
+                  assert point.get_attribute('aria-pressed')=='true' and rail.get_attribute('aria-current')=='true'
+                  info=next(c for c in coords['cafes'] if c[0]==name)
+                  assert float(point.get_attribute('data-lat'))==info[1] and float(point.get_attribute('data-lon'))==info[2]
+                  assert q('details[open]').count()==1
+                  audit()
+                  activate(detail.locator('.map-return'))
+                  target=rail if touch else point
+                  assert target.evaluate('(el)=>document.activeElement===el'),id
+                  target.press('Enter')
+                  p.wait_for_function("id=>document.activeElement===document.getElementById(id).querySelector('summary')",arg='place-'+id)
+                  summary.press('Space')
+                  assert not detail.evaluate('d=>d.open')
+                  activate(summary)
+                  assert detail.evaluate('d=>d.open')
+              assert official==5
+              print('PASS 8 facilities, 5 official websites, addresses and routing, both maps, native keyboard controls',flush=True)
+              for l in q('#cafe-news-list li > a:first-of-type').all():
+                  name=l.inner_text()
+                  activate(l)
+                  p.wait_for_function("name=>document.querySelector('details[open] strong')?.textContent===name",arg=name)
+                  assert q('details[open] summary').evaluate('(el)=>document.activeElement===el')
+                  audit()
+              for l in q('a.external[href]').all():
+                  assert '新しいタブ' in l.get_attribute('aria-label'),l.get_attribute('href')
+                  assert '↗' in l.evaluate("(el)=>getComputedStyle(el,'::after').content"),l.get_attribute('href')
+              print('PASS 3 news links, all 8 target phrases and HUB absent, valid anchors, no empty sections, overflow or JavaScript errors',width,flush=True)
+              p.close()
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
+              p=b.new_page()
+              coords=get_files(p,'?v='+revision)
+              verify_page(b,1440,900,'?v='+revision,coords)
+              verify_page(b,390,844,'?v='+revision,coords)
+              for retry in range(4):
+                  root=p.request.get(base)
+                  if root.status==200 and digest(root.body())==expected['index.html']: break
+                  print('Unversioned URL not yet current, retrying',root.status,flush=True)
+                  time.sleep(10)
+              if digest(root.body())==expected['index.html']:
+                  print('PASS unversioned URL HTTP',root.status,flush=True)
+                  verify_page(b,1440,900,'',coords)
+              else:
+                  print('Unversioned URL still cached',root.status,digest(root.body()))
+              nojs=b.new_page(java_script_enabled=False,locale='ja-JP')
+              nojs.goto(base+'?v='+revision)
+              clean(nojs.content(),'no JS')
+              assert nojs.locator('#cafe-news-list li').count()==3
+              for detail in nojs.locator('details').all():
+                  detail.locator('summary').click()
+                  assert detail.locator('dd').first.is_visible()
+              print('PASS initial HTML and facility details without JavaScript',flush=True)
+              p.route('**/news.json*',lambda route:route.abort())
+              p.goto(base+'?v='+revision+'#place-tama',wait_until='networkidle')
+              assert p.locator('#news-error').is_visible() and p.locator('#cafe-news-list li').count()==3
+              assert p.locator('#place-tama[open]').count()==1
+              print('PASS failed news fetch fallback and direct link',flush=True)
+              b.close()
+
+          PYTEST
