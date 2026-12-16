@@ -15,7 +15,7 @@
     "tags": ["乗り換え"],
     "date": "2026-12-15",
     "title": "9駅の乗り換え路線を掲載",
-    "body": "橋本から関内までの路線を、駅一覧や地図の詳細に掲載しました。",
+    "body": "橋本から関内までの乗り換え路線を地図上に表示しました。",
     "sourceName": "GitHub",
     "sourceUrl": "https://github.com/codeforhodogaya/green-rail-belt/blob/main/app.js"
   },
