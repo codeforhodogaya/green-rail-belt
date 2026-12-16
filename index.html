@@ -53,7 +53,7 @@
 <text x="70" y="955" class="geo-note">緑：駅　橙の●：サードプレイス　路線の線形・SPACEの接続：模式表現</text></svg></div>
           <div class="map-selection" aria-live="polite" aria-atomic="true">
             <div class="map-selection-id"><span class="map-selection-label">選択中</span><div id="map-selection-name">中山</div><div id="map-selection-code">NODE 05 / 実証候補</div></div>
-            <div class="map-selection-copy"><p id="map-lines" hidden></p><p id="map-selection-description">周辺の生活圏にある居場所をつなぐ小規模実証の候補。</p><a href="#route" id="map-selection-link">駅の詳細を見る</a></div>
+            <div class="map-selection-copy"><p id="map-selection-description">周辺の生活圏にある居場所をつなぐ小規模実証の候補。</p><a href="#route" id="map-selection-link">駅の詳細を見る</a></div>
           </div>
           <div class="visual-caption"><span>緑：GREEN RAIL BELT</span><span>橙：● サードプレイス</span><span>北が上・橋本が北西／関内が南東</span></div><p class="geo-help">駅名・サードプレイス名またはマーカーを選ぶと詳細へ移動します。小さな画面では地図を横にスクロールできます。</p>
         </div>
@@ -74,7 +74,7 @@
         <ul id="cafe-news-list"></ul>
       </div>
       <div class="section-head">
-        <h3>沿線の情報を探す</h3>
+        <h3>沿線のサードプレイスやイベント・集まりを探す</h3>
         <label>カテゴリー<select id="category"><option value="">すべて</option></select></label>
         <label>タグ<select id="tag"><option value="">すべて</option></select></label>
         <label>掲載先（サードプレイスなど） <select id="news-filter"><option value="">すべて</option></select></label>
@@ -122,7 +122,7 @@
           <p>駅を選択すると、そのノードの役割案が表示されます。</p>
         </div>
         <div class="route-card">
-          <div class="route-top"><span class="route-legend"><i></i> JR横浜線・根岸線沿線の構想ノード</span><span class="route-note">橋本からの番号順／関内の役割：起点／対象外の途中駅を省略</span></div>
+          <div class="route-top"><span class="route-legend"><i></i> 沿線の9駅と構想ノードの役割</span><span class="route-note">橋本からの番号順／関内の役割：起点／対象外の途中駅を省略</span></div>
           <ol id="station-list" class="station-list" aria-label="橋本から関内までの9駅の構想ノード">
 <li><button type="button" class="station hub-station" data-station="0" aria-pressed="false"><small>01</small><i></i><b>橋本</b><em>HUB構想</em></button></li>
 <li><button type="button" class="station" data-station="1" aria-pressed="false"><small>02</small><i></i><b>町田</b></button></li>
@@ -134,11 +134,9 @@
 <li><button type="button" class="station" data-station="7" aria-pressed="false"><small>08</small><i></i><b>横浜</b></button></li>
 <li><button type="button" class="station" data-station="8" aria-pressed="false"><small>09</small><i></i><b>関内</b><em>起点</em></button></li>
 </ol>
-          <h3>各駅の路線・乗り換え</h3>
-          <dl id="transfer-list"></dl>
           <div class="station-detail" aria-live="polite" aria-atomic="true">
             <div class="station-identity"><span class="station-code" id="station-code">NODE 05</span><h3 id="station-name">中山</h3><span id="station-role" class="station-tag">スモールスタート候補</span></div>
-            <div class="station-information"><div class="station-basics"><h4>駅の基本情報</h4><dl><dt>所在地</dt><dd id="station-area"></dd><dt>路線・乗り換え</dt><dd id="station-lines"></dd></dl><div id="station-sources" class="fact-sources"></div><div id="station-actions" class="place-actions"></div></div><h4>この駅から考えること</h4><p id="station-description">中山周辺の既存の居場所を調べ、運営者の意向や使い方を確認する。地域の居場所をつなぐ小さなネットワーク実証の候補。</p><p id="station-place" class="station-place">TamaCafe、多世代交流カフェ レモンの庭、霧が丘のぷらっとkiricafe</p><p class="station-question" id="station-question">異なる居場所の情報をつなぐと、人が次の場所を知り、訪れるきっかけが生まれるか。</p><button type="button" class="text-button" id="hub-link" hidden>橋本と宇宙構想の関係を見る</button></div>
+            <div class="station-information"><div class="station-basics"><h4>駅の基本情報</h4><dl><dt>所在地</dt><dd id="station-area"></dd></dl><div id="station-sources" class="fact-sources"></div><div id="station-actions" class="place-actions"></div></div><h4>この駅から考えること</h4><p id="station-description">中山周辺の既存の居場所を調べ、運営者の意向や使い方を確認する。地域の居場所をつなぐ小さなネットワーク実証の候補。</p><p id="station-place" class="station-place">TamaCafe、多世代交流カフェ レモンの庭、霧が丘のぷらっとkiricafe</p><p class="station-question" id="station-question">異なる居場所の情報をつなぐと、人が次の場所を知り、訪れるきっかけが生まれるか。</p><button type="button" class="text-button" id="hub-link" hidden>橋本と宇宙構想の関係を見る</button></div>
           </div>
           <div class="network-places">
             <h4>沿線のサードプレイス</h4>
@@ -157,7 +155,6 @@
           <article id="cafe-detail" class="cafe-detail" tabindex="-1" aria-labelledby="cafe-name" hidden>
             <span class="station-tag" id="cafe-area"></span>
             <h3 id="cafe-name"></h3>
-            <p id="cafe-lines"></p>
             <p id="cafe-intro"></p>
             <dl>
               <div><dt>住所</dt><dd id="cafe-address"></dd></div>

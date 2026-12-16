@@ -31,7 +31,7 @@ GREEN RAIL BELT は沿線の既存のサードプレイスを独自に調べ、�
 
 ジェット・アローン（OpenAI dot）が週1回、各サードプレイスの公式情報の更新を検知し、みぜが裏取りします。殿の承認後にGitHubへ反映します。自動更新は行いません。
 
-news.json に location（cafeDetails の名称、KANAGAWA Space Village、またはサイト更新）、date（YYYY-MM-DD）、title、body、sourceUrl（HTTP/HTTPS）を記入します。category、tags、sourceName は任意です。個別情報は公式出典を確認したものだけを掲載します。出典URLのない項目は表示されません。表示順は日付の降順、同日はファイル順です。
+news.json に location（cafeDetails の名称、KANAGAWA Space Village、またはサイト更新）、date（YYYY-MM-DD）、title、body、sourceUrl（HTTP/HTTPS）を記入します。category、tags、sourceName は任意です。個別情報は公式出典を確認したものだけを掲載します。最新欄は「タイトル」LINK、一覧は「本文」LINK の形式で表示します。出典URLがない場合はリンクを付けません。表示順は日付の降順、同日はファイル順です。
 
 ## サードプレイス情報の更新
 
