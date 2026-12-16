@@ -28,15 +28,15 @@ const concepts = {
   }
 };
 const stations = [
-  {name:'橋本',role:'Node01 / HUB構想',description:'GREEN RAIL BELTのHUBノードであり、宇宙つながり共同体の接点候補。橋本駅前のKANAGAWA Space Villageとの関係を検討する。ただし、施設の利用・協働は未確定。',question:'宇宙をきっかけとする交流と、地域の居場所ネットワークを無理なく接続できるか。'},
-  {name:'町田',role:'地域ノード候補',description:'町田駅周辺もネットワークの対象に含め、自治体の境界を越えて居場所や人をつなぐ可能性を検討する。',question:'自治体を越えた緩やかな関係づくりは成立するか。'},
-  {name:'長津田',role:'地域ノード候補',description:'長津田駅周辺の既存のサードプレイスや活動の場を探し、他の沿線ノードへの接続方法を検討する。',question:'沿線の複数地域をまたいだ交流の起点になれるか。'},
-  {name:'十日市場',role:'地域ノード候補',description:'十日市場駅周辺の生活圏にある居場所を探索し、中山や長津田などのノードとの情報交換の可能性を考える。',question:'隣接する生活圏で、活動や居場所を紹介し合えるか。'},
-  {name:'中山',role:'実証候補',description:'中山周辺は、既存の居場所どうしで情報を共有する実証の候補地。運営者の意向や各施設の利用方法は確認が必要。',question:'異なる居場所の情報をつなぐと、人が次の場所を知り、訪れるきっかけが生まれるか。'},
-  {name:'小机',role:'地域ノード候補',description:'小机駅周辺で日常生活に近い居場所や小規模な集まりを探し、緩やかな接続の可能性を考える。',question:'普段の暮らしの中にある場を無理なく見つけられるか。'},
-  {name:'新横浜',role:'地域ノード候補',description:'新横浜駅周辺の居場所について、地域住民だけでなく他地域から来る人との接点になり得るかを調べる。',question:'立ち寄りやすさと継続的な地域交流を両立できるか。'},
-  {name:'横浜',role:'地域ノード候補',description:'横浜駅周辺で、沿線の他地域から来る人が立ち寄れる交流の場や既存の活動を調べる。',question:'他の地域へ向かう人の入口となれるか。'},
-  {name:'関内',role:'起点ノード',description:'GREEN RAIL BELTの起点。関内周辺の既存の居場所を発見し、地域を訪れる人とそこで活動する人をつなぐ可能性を調べる。',question:'地域活動の情報を他の沿線ノードに共有できるか。'}
+  {name:'橋本',role:'Node01 / HUB構想'},
+  {name:'町田',role:'地域ノード候補'},
+  {name:'長津田',role:'地域ノード候補'},
+  {name:'十日市場',role:'地域ノード候補'},
+  {name:'中山',role:'実証候補'},
+  {name:'小机',role:'地域ノード候補'},
+  {name:'新横浜',role:'地域ノード候補'},
+  {name:'横浜',role:'地域ノード候補'},
+  {name:'関内',role:'起点ノード'}
 ];
 const linearStation={name:'神奈川県駅',line:'リニア中央新幹線',status:'建設中'};
 const stationBasics = {
@@ -58,16 +58,18 @@ const cafeDetails = {
     sources:[['相模原市社会福祉協議会・橋本地区','https://www.sagamihara-shakyo.or.jp/hashimoto/']]
   },
   makiba: {
+    official:'https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7',
     name:'まきばカフェ', area:'橋本駅', stations:[0],
     address:'相模原市中央区小山3-31-3',
     intro:'赤ちゃんから高齢の方までくつろげる、小山のサードプレイスです。橋本駅からの送迎も相談できます。',
     sources:[['まきばカフェの案内','https://www.bubethels.com/%E3%81%BE%E3%81%8D%E3%81%B0%E3%82%AB%E3%83%95%E3%82%A7/']]
   },
   hidamari: {
+    official:'https://narusedai1234.com/',
     name:'陽だまりカフェ', area:'町田方面', stations:[1],
     address:'町田市成瀬台3-8-1', hours:'月〜金曜 9:00〜17:00',
     intro:'町田市成瀬台で多世代が交流するサードプレイスです。「きんじょの本棚」があります。',
-    sources:[['成瀬台・陽だまりカフェの案内','https://www.narusedai1234.com/shop/陽だまりカフェ/']]
+    sources:[]
   },
   minami: {
     name:'カフェ みなみ', area:'長津田駅', stations:[2],
@@ -76,6 +78,7 @@ const cafeDetails = {
     sources:[['みどりいっぽ・カフェ みなみ','https://www.midori-ippo.com/tenpo/tenpo-1153/']]
   },
   tama: {
+    official:'https://tama-cafe-nakayama.jimdofree.com/',
     name:'TamaCafe', area:'中山駅', stations:[4],
     address:'横浜市緑区台村町186 1階',
     intro:'中山駅から徒歩4分。かつての寿司店「玉寿司」から一文字を受け継ぎ、2023年からは曜日ごとに異なる運営者がスペースをシェアしています。',
@@ -85,12 +88,14 @@ const cafeDetails = {
     ]
   },
   lemon: {
+    official:'https://www.flatgarden-yokohama.com/lemongarden',
     name:'多世代交流カフェ レモンの庭', area:'中山駅', stations:[4],
     address:'横浜市緑区中山5-4-7',
     intro:'中山駅から徒歩9分。赤ちゃんも障がいのある子もふらっと立ち寄れる、多世代の居場所です。',
     sources:[['レモンの庭の案内','https://flatgarden-yokohama.com/lemongarden/']]
   },
   kiricafe: {
+    official:'https://www.kirigaokaplatform.com/cafe',
     name:'ぷらっとkiricafe', area:'霧が丘', stations:[3,4],
     address:'横浜市緑区霧が丘3-26-1 霧が丘グリーンタウン商店街 205号室',
     operator:'NPO法人霧が丘ぷらっとほーむ', hours:'月・火・木・金曜 9:30〜16:00、土曜 7:00〜9:00',
@@ -166,7 +171,7 @@ function renderMapSelection(key) {
     };
   }else if(station){
     const names=cafesAt(index).map(id=>cafeLabel(cafeDetails[id]));
-    const description=index===0?'宇宙つながり共同体と地域ネットワークが交差するHUB・接点候補。':index===4?'周辺の生活圏にある居場所をつなぐ小規模実証の候補。':station.description;
+    const description=stationBasics[station.name].area+'。';
     data={
       name:station.name,
       code:'NODE '+String(index+1).padStart(2,'0')+' / '+(index===0?'HUB構想':index===4?'実証候補':index===8?'起点':'地域ノード候補'),
@@ -254,7 +259,9 @@ function renderCafe(id) {
   $('cafe-operator-row').hidden=!cafe.operator;
   $('cafe-operator').textContent=cafe.operator||'';
   renderActions($('cafe-actions'),'cafe-'+id,cafe.address);
-  renderSources('cafe-sources',cafe.sources);
+  const sources=[...cafe.sources];
+  if(cafe.official) sources.push(['公式サイト',cafe.official]);
+  renderSources('cafe-sources',sources);
 }
 
 function selectStation(index,syncMap=true,cafeId) {
@@ -264,7 +271,6 @@ function selectStation(index,syncMap=true,cafeId) {
   $('station-name').textContent=item.name;renderStationFacts(item.name);
   renderActions($('station-actions'),'station-'+index,stationBasics[item.name].area+' '+item.name+'駅');
   $('station-role').textContent=item.role;
-  $('station-description').textContent=item.description;
   const ids=cafesAt(index);
   const places=$('station-place');
   places.hidden=!ids.length;
@@ -278,7 +284,6 @@ function selectStation(index,syncMap=true,cafeId) {
     places.append(button);
   });
   renderCafe(cafeId||ids[0]);
-  $('station-question').textContent=item.question;
   $('hub-link').hidden=item.name!=='橋本';
   if(syncMap)renderMapSelection('station-'+index);
 }
@@ -343,14 +348,30 @@ $('hub-link').addEventListener('click',()=>{
   hubButton.focus({preventScroll:true});
   $('story').scrollIntoView({behavior:'instant',block:'start'});
 });
-selectConcept('belt');
+selectConcept('consortium',false);
 selectStation(4);
 
+// The fragment also targets the static list when JavaScript is unavailable.
+function openNewsPlace(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(target?.matches('.network-places [data-cafe]')) selectMapPoint('cafe-'+target.dataset.cafe);
+}
+window.addEventListener('hashchange',openNewsPlace);
+window.addEventListener('load',openNewsPlace);
+$('cafe-news-list').addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#place-"]');
+  if(link && link.hash===location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey){
+    event.preventDefault();
+    openNewsPlace();
+  }
+});
+
 async function loadNews(){
-  const cafeNames=Object.values(cafeDetails).map(cafe=>cafe.name);
+  const cafeIds=new Map(Object.entries(cafeDetails).map(([id,cafe])=>[cafe.name,id]));
 
   function isPublishable(item){
-    if(!cafeNames.includes(item?.location)) return false;
+    if(typeof item?.location!=='string' || !item.location.trim()) return false;
+    if(!cafeIds.has(item.location) && item.category!=='イベント・集まり') return false;
     if(!['title','body','date'].every(key=>typeof item[key]==='string' && item[key].trim())) return false;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return false;
     try {
@@ -375,7 +396,7 @@ async function loadNews(){
 
   function renderLatestCafeNews(items){
     const rows=document.createDocumentFragment();
-    const remaining=new Set(cafeNames);
+    const remaining=new Set(items.map(item=>item.location));
     // 公開条件を満たす日付降順の一覧から、各サードプレイスの最初の1件を掲載する。
     for(const item of items){
       if(!remaining.delete(item.location)) continue;
@@ -385,7 +406,17 @@ async function loadNews(){
       time.textContent=item.date;
       const summary=document.createElement('span');
       appendNewsContent(summary,item,item.title);
-      row.append(time,item.location,summary);
+      const id=cafeIds.get(item.location);
+      row.append(time);
+      if(id){
+        const link=document.createElement('a');
+        link.href='#place-'+id;
+        link.textContent=item.location;
+        row.append(link);
+      }else{
+        row.append(item.location);
+      }
+      row.append(summary);
       rows.append(row);
     }
     if(!rows.childElementCount) throw new Error('No publishable cafe news');
@@ -393,7 +424,7 @@ async function loadNews(){
   }
 
   try {
-    const response=await fetch('news.json?v=latest-news-1',{cache:'no-cache'});
+    const response=await fetch('news.json?v=places-2',{cache:'no-cache'});
     if(!response.ok) throw new Error(response.status);
     const items=(await response.json()).filter(isPublishable).sort((a,b)=>b.date.localeCompare(a.date));
     renderLatestCafeNews(items);
