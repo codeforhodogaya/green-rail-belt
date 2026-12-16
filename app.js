@@ -141,7 +141,7 @@ function renderActions(container,key,destination) {
   if(!key) return;
   const back=document.createElement('a');
   back.href='#interactive-map';
-  back.textContent='地図で位置を見る';
+  back.textContent='INTERACTIVE MAP';
   back.addEventListener('click',event=>{
     event.preventDefault();
     renderMapSelection(key);
