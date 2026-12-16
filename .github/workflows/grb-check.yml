@@ -1,0 +1,29 @@
+name: Check GRB public pages
+on:
+  push:
+    branches: [grb/place-navigation]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public HTML and venue pages
+        run: |
+          python - <<'PY'
+          import requests, re, concurrent.futures
+          def check(url):
+              try:
+                  r=requests.get(url,timeout=15)
+                  r.encoding='utf-8'
+                  print(r.status_code,r.url,re.findall(r'<title[^>]*>(.*?)</title>',r.text,re.S)[:1], [w for w in ['陽だまり','この駅から考えること','構想の流れと橋本の役割','公式サイト','latest-news-1','まきば','レモンの庭','kiricafe','TamaCafe'] if w in r.text])
+              except Exception as e:
+                  print(str(e)[:180])
+          urls=['https://codeforhodogaya.github.io/green-rail-belt/','https://narusedai1234.com/','https://narusedai1234.com/archives/5419']
+          urls+=re.findall(r"https://[^']+",open('app.js').read().split('const cafeDetails =')[1].split('function cafesAt')[0])
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              list(pool.map(check,urls))
+          PY
