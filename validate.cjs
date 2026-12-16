@@ -22,9 +22,10 @@ check(news, ["イベント・集まり","お知らせ"]);
 JSON.parse(fs.readFileSync('map-coordinates.json','utf8'));
 
 const names = new Set(Object.values(cafeDetails).map(cafe => cafe.name));
-const latest = news.filter(item => names.has(item.location))
+const seen = new Set();
+const latest = news.filter(item => names.has(item.location) || item.category==='イベント・集まり')
   .sort((a,b) => b.date.localeCompare(a.date))
-  .filter(item => names.delete(item.location));
+  .filter(item => !seen.has(item.location) && seen.add(item.location));
 const html = fs.readFileSync('index.html','utf8');
 const list = html.match(/<ul id="cafe-news-list">([\s\S]*?)<\/ul>/);
 assert(list, 'cafe-news-list がありません');
@@ -34,8 +35,14 @@ const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
 latest.forEach(({date,location,title,sourceUrl}, i) => {
   const row = rows[i];
-  assert(row.includes('>'+date+'</time>'+escapeHtml(location)+'<span>「'+escapeHtml(title)+'」'),
+  const id = Object.keys(cafeDetails).find(key => cafeDetails[key].name===location);
+  const label = id ? '<a href="#place-'+id+'">'+escapeHtml(location)+'</a>' : escapeHtml(location);
+  assert(row.includes('>'+date+'</time>'+label+'<span>「'+escapeHtml(title)+'」'),
     location+' の初期表示を更新してください');
-  assert(sourceUrl ? row.includes('href="'+escapeHtml(sourceUrl)+'"') : !row.includes('href='),
+  assert(sourceUrl ? row.includes('href="'+escapeHtml(sourceUrl)+'"') : !row.includes('target='),
     location+' のリンクを確認してください');
 });
+for (const [id,cafe] of Object.entries(cafeDetails)) {
+  assert(html.includes('id="place-'+id+'" data-cafe="'+id+'"'), id);
+  if (cafe.official) assert.equal(new URL(cafe.official).protocol, 'https:');
+}

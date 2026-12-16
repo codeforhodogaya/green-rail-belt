@@ -37,6 +37,9 @@ news.json に location（cafeDetails の名称、KANAGAWA Space Village、また
 
 ## サードプレイス情報の更新
 
+- 公式ページは施設名と到達を確認した HTTPS URL のみ official に指定します。未確認の場合は省略します。
+- 一覧のボタンには data-cafe と対応する id="place-施設ID" を付け、初期表示のお知らせでは施設名を同じフラグメントへのリンクにします。news.json の読み込み後は location と施設名の一致で自動設定されます。
+
 - app.js の cafeDetails に名称、エリア、関連駅、紹介文、住所、出典を記載します。営業時間や運営者は確認できた場合に追加します。stations は橋本を 0 とする駅番号の配列です。霧が丘のように複数の駅から参照する場合もサードプレイスは1件にまとめます。
 - index.html の一覧の data-cafe と地図の data-map-node（cafe- に続く部分）に同じ ID を使います。地図の表示名、読み上げラベル、件数も確認します。
 - map-coordinates.json の cafes は表示名、緯度、経度、駅の配列番号（複数の場合は配列）、ラベルの X、Y の順です。地図を変更した場合は SVG と area-map.png の両方を更新します。
