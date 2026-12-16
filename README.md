@@ -33,6 +33,8 @@ GREEN RAIL BELT は沿線の既存のサードプレイスを独自に調べ、�
 
 news.json に location（cafeDetails の名称、KANAGAWA Space Village、またはサイト更新）、date（YYYY-MM-DD）、title、body、sourceUrl（HTTP/HTTPS）を記入します。sourceName は任意です。個別情報は公式出典を確認したものだけを掲載します。各施設の最新1件を「タイトル」LINK の形式で表示します。出典URLがない場合はリンクを付けません。表示順は日付の降順、同日はファイル順です。
 
+お知らせの更新時は、JavaScript が読み込めない場合に備えて index.html の cafe-news-list にも各施設の最新1件を反映します。HTML とスクリプトの互換性が変わる場合は参照 URL の v も更新します。
+
 ## サードプレイス情報の更新
 
 - app.js の cafeDetails に名称、エリア、関連駅、紹介文、住所、出典を記載します。営業時間や運営者は確認できた場合に追加します。stations は橋本を 0 とする駅番号の配列です。霧が丘のように複数の駅から参照する場合もサードプレイスは1件にまとめます。
