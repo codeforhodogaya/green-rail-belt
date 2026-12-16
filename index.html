@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#102f2a">
   <meta name="description" content="GREEN RAIL BELT — 橋本から関内へ、宇宙と地域をつなぐ居場所ネットワーク構想。">
   <title>GREEN RAIL BELT | 構想探索サイト</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23102f2a%27/%3E%3Cpath stroke=%27%23b8f477%27 stroke-width=%273%27 d=%27M6 10h20M6 16h16M6 22h12%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -16,6 +17,8 @@
       <a class="brand" href="#top" aria-label="GREEN RAIL BELT トップ"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>GREEN RAIL <b>BELT</b></span></a>
       <nav aria-label="ページ内メニュー">
         <a href="#news">お知らせ</a>
+        <a href="#calendar">予定</a>
+        <a href="#rally">スタンプ</a>
         <a href="#story">構想の流れ</a>
         <a href="#route">9駅を探索</a>
         <a href="#first-step">小さく始める</a>
@@ -35,7 +38,7 @@
             <a class="secondary" href="#route">9駅を見る</a>
           </div>
         </div>
-        <div class="hero-visual" aria-label="9駅と8つのカフェの探索マップ">
+        <div id="interactive-map" class="hero-visual" aria-label="9駅と8つのカフェの探索マップ">
           <div class="map-header"><span>INTERACTIVE MAP</span><span>地点をクリック・タップ</span></div>
           <div class="geo-scroll" tabindex="0" aria-label="地図。小画面では横スクロール"><svg id="hero-map" viewBox="0 0 1200 850" role="group" aria-label="9駅とカフェ8店の店舗位置を示すインタラクティブマップ。北が上。駅とカフェを選ぶと詳細が開きます。"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#dfe8e2" stroke-width="1"/></pattern></defs><rect width="1200" height="850" fill="url(#grid)"/><text x="1120" y="70" class="geo-label">N ↑</text><path d="M130.0000 190.0000 L424.6494 380.5156 L570.3333 417.4876 L633.0079 436.9996 L699.7259 478.5076 L877.1719 500.5000 L926.8076 506.9980 L943.0989 653.5036 L985.9103 735.7996" class="map-corridor"/><g id="map-area" aria-hidden="true"><circle class="map-area-fill" r="35"/><circle class="map-area-inner" r="24"/><circle class="map-area-outer" r="44"/><circle class="map-area-wave" r="12"/></g><path d="M130.0000 190.0000 L424.6494 380.5156 L570.3333 417.4876 L633.0079 436.9996 L699.7259 478.5076 L877.1719 500.5000 L926.8076 506.9980 L943.0989 653.5036 L985.9103 735.7996" fill="none" stroke="#207254" stroke-width="5" stroke-linejoin="round"/><path d="M130 180 C65 145 230 65 330 65" fill="none" stroke="#8ea6a1" stroke-width="2" stroke-dasharray="2 7"/><g class="map-point" data-map-node="space" data-x="330" data-y="65" transform="translate(330 65)" role="button" tabindex="0" aria-label="SPACEの構想を開く"><circle class="map-hit" r="16"/><circle class="map-dot" r="6"/><text x="20" y="6" class="geo-label">SPACE / 宇宙つながり共同体</text></g>
 <g class="map-point map-rail" data-map-node="station-0" data-x="130.0000" data-y="190.0000" data-lat="35.594861" data-lon="139.345" transform="translate(130.0000 190.0000)" role="button" tabindex="0" aria-label="01 橋本の詳細を開く" aria-pressed="false"><title>橋本</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L25.0000 -23.0000"/><text x="25.0000" y="-15.0000" class="geo-label">01 橋本 HUB</text></g><g class="map-point map-rail" data-map-node="station-1" data-x="424.6494" data-y="380.5156" data-lat="35.54194" data-lon="139.44556" transform="translate(424.6494 380.5156)" role="button" tabindex="0" aria-label="02 町田の詳細を開く" aria-pressed="false"><title>町田</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-24.6494 -38.5156"/><text x="-24.6494" y="-30.5156" class="geo-label">02 町田</text></g><g class="map-point map-rail" data-map-node="station-2" data-x="570.3333" data-y="417.4876" data-lat="35.53167" data-lon="139.49528" transform="translate(570.3333 417.4876)" role="button" tabindex="0" aria-label="03 長津田の詳細を開く" aria-pressed="false"><title>長津田</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-20.3333 44.5124"/><text x="-20.3333" y="52.5124" class="geo-label">03 長津田</text></g><g class="map-point map-rail" data-map-node="station-3" data-x="633.0079" data-y="436.9996" data-lat="35.52625" data-lon="139.51667" transform="translate(633.0079 436.9996)" role="button" tabindex="0" aria-label="04 十日市場の詳細を開く" aria-pressed="false"><title>十日市場</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L11.9921 10.0004"/><text x="11.9921" y="18.0004" class="geo-label">04 十日市場</text></g><g class="map-point map-rail" data-map-node="station-4" data-x="699.7259" data-y="478.5076" data-lat="35.51472" data-lon="139.53944" transform="translate(699.7259 478.5076)" role="button" tabindex="0" aria-label="05 中山の詳細を開く" aria-pressed="false"><title>中山</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L40.2741 43.4924"/><text x="40.2741" y="51.4924" class="geo-label">05 中山</text></g><g class="map-point map-rail" data-map-node="station-5" data-x="877.1719" data-y="500.5000" data-lat="35.508611" data-lon="139.6" transform="translate(877.1719 500.5000)" role="button" tabindex="0" aria-label="06 小机の詳細を開く" aria-pressed="false"><title>小机</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L-72.1719 -43.5000"/><text x="-72.1719" y="-35.5000" class="geo-label">06 小机</text></g><g class="map-point map-rail" data-map-node="station-6" data-x="926.8076" data-y="506.9980" data-lat="35.506806" data-lon="139.61694" transform="translate(926.8076 506.9980)" role="button" tabindex="0" aria-label="07 新横浜の詳細を開く" aria-pressed="false"><title>新横浜</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L73.1924 -9.9980"/><text x="73.1924" y="-1.9980" class="geo-label">07 新横浜</text></g><g class="map-point map-rail" data-map-node="station-7" data-x="943.0989" data-y="653.5036" data-lat="35.46611" data-lon="139.6225" transform="translate(943.0989 653.5036)" role="button" tabindex="0" aria-label="08 横浜の詳細を開く" aria-pressed="false"><title>横浜</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L46.9011 3.4964"/><text x="46.9011" y="11.4964" class="geo-label">08 横浜</text></g><g class="map-point map-rail" data-map-node="station-8" data-x="985.9103" data-y="735.7996" data-lat="35.44325" data-lon="139.637111" transform="translate(985.9103 735.7996)" role="button" tabindex="0" aria-label="09 関内の詳細を開く" aria-pressed="false"><title>関内</title><circle class="map-hit" r="14"/><circle class="map-dot" r="8"/><path class="label-leader" d="M0 0L24.0897 11.2004"/><text x="24.0897" y="19.2004" class="geo-label">09 関内</text></g>
@@ -68,7 +71,10 @@
         <label>拠点で絞り込む <select id="news-filter"><option value="">すべて</option></select></label>
       </div>
       <div id="news-list" aria-live="polite">読み込み中…</div>
-      <p class="news-policy">ジェット・アローン（OpenAI dot）が週1回、各拠点の公式情報の更新を検知し、みぜが裏取りします。殿の承認後にGitHubへ反映します。自動更新は行いません。</p>
+    </section>
+    <section class="wrap section" id="calendar" aria-labelledby="calendar-title">
+      <div class="section-head"><div><p class="kicker">CALENDAR</p><h2 id="calendar-title">沿線の予定</h2></div></div>
+      <div class="calendar-panel" data-calendar>カレンダーはまだ公開されていません。<a href="#news">お知らせを見る</a></div>
     </section>
     <section class="wrap section" id="story" aria-labelledby="story-title">
       <div class="section-head">
@@ -89,7 +95,7 @@
         </div>
         <div class="concept-detail" id="concept-detail" aria-live="polite" aria-atomic="true">
           <div class="detail-side"><span class="status-label" id="concept-status">地域ネットワーク構想</span><p class="detail-code" id="concept-code">地域の流れ / NETWORK</p><h3 id="concept-title">GREEN RAIL BELT</h3><p id="concept-lead">沿線の既存・新設の居場所を、9駅を軸にネットワーク化する構想。</p></div>
-          <div class="detail-main"><h4>何をつなぐのか</h4><p id="concept-body">暮らしの中にある居場所、そこで活動する人、そして地域間の回遊。施設の新設を前提とせず、既存の場所の発見・可視化・緩やかな接続を重視する。</p><div class="relation"><span>関係性</span><p id="concept-relation">GREEN LABELの一帯一路構想を、沿線の居場所と人をつなぐ実装へ更新。HUBである橋本のNode01で宇宙の構想との接点を持つ。</p></div><div id="concept-source"></div></div>
+          <div class="detail-main"><h4>何をつなぐのか</h4><p id="concept-body">暮らしの中にある居場所、そこで活動する人、そして地域間の回遊。施設の新設を前提とせず、既存の場所の発見・可視化・緩やかな接続を重視する。</p><div class="relation"><span>関係性</span><p id="concept-relation">GREEN LABELの一帯一路構想を、沿線の居場所と人をつなぐ実装へ更新。HUBである橋本のNode01で宇宙の構想との接点を持つ。</p></div><div id="concept-source"></div><div id="concept-actions" class="place-actions"></div></div>
         </div>
       </div>
     </section>
@@ -117,7 +123,7 @@
           <dl id="transfer-list"></dl>
           <div class="station-detail" aria-live="polite" aria-atomic="true">
             <div class="station-identity"><span class="station-code" id="station-code">NODE 05</span><h3 id="station-name">中山</h3><span id="station-role" class="station-tag">スモールスタート候補</span></div>
-            <div class="station-information"><div class="station-basics"><h4>駅の基本情報</h4><dl><dt>所在地</dt><dd id="station-area"></dd><dt>路線・運行系統</dt><dd id="station-lines"></dd></dl><div id="station-sources" class="fact-sources"></div><p class="source-note">資料確認日：2026年12月4日。直通系統を含みます。</p></div><h4>この駅から考えること</h4><p id="station-description">中山周辺の既存の居場所を調べ、運営者の意向や使い方を確認する。地域の居場所をつなぐ小さなネットワーク実証の候補。</p><p id="station-place" class="station-place">TamaCafe、多世代交流カフェ レモンの庭、霧が丘のぷらっとkiricafe</p><p class="station-question" id="station-question">検証の問い：異なる居場所の情報をつなぐと、人が次の場所を知り、訪れるきっかけが生まれるか。</p><button type="button" class="text-button" id="hub-link" hidden>橋本と宇宙構想の関係を見る</button></div>
+            <div class="station-information"><div class="station-basics"><h4>駅の基本情報</h4><dl><dt>所在地</dt><dd id="station-area"></dd><dt>路線・乗り換え</dt><dd id="station-lines"></dd></dl><div id="station-sources" class="fact-sources"></div><div id="station-actions" class="place-actions"></div></div><h4>この駅から考えること</h4><p id="station-description">中山周辺の既存の居場所を調べ、運営者の意向や使い方を確認する。地域の居場所をつなぐ小さなネットワーク実証の候補。</p><p id="station-place" class="station-place">TamaCafe、多世代交流カフェ レモンの庭、霧が丘のぷらっとkiricafe</p><p class="station-question" id="station-question">異なる居場所の情報をつなぐと、人が次の場所を知り、訪れるきっかけが生まれるか。</p><button type="button" class="text-button" id="hub-link" hidden>橋本と宇宙構想の関係を見る</button></div>
           </div>
           <div class="network-places">
             <h4>沿線のカフェ</h4>
@@ -144,11 +150,23 @@
               <div id="cafe-operator-row"><dt>運営</dt><dd id="cafe-operator"></dd></div>
             </dl>
             <div id="cafe-sources" class="fact-sources"></div>
+            <div id="cafe-actions" class="place-actions"></div>
           </article>
           <p class="route-disclaimer">番号はGREEN RAIL BELT独自のノード番号です（JRの駅番号ではありません）。個別施設・運営者との連携や駅ごとの具体的な役割は、橋本のHUB構想・中山の実証候補を含め、今後確認・検討するものです。</p>
         </div>
         <div class="method-strip"><span class="method-label">地域での展開イメージ</span><div><b>見つける</b><small>既存の居場所を調査</small></div><div><b>見える化する</b><small>活動・利用条件を整理</small></div><div><b>つなぐ</b><small>人・場・情報の回遊</small></div><div><b>育てる</b><small>不足する場を検討</small></div></div>
       </div>
+    </section>
+    <section class="wrap section" id="rally" aria-labelledby="rally-title">
+      <div class="section-head"><div><p class="kicker">STAMP RALLY</p><h2 id="rally-title">9駅のスタンプラリー</h2></div></div>
+      <p>訪れた駅を選んで、スタンプを集めましょう。自己申告式で、記録はこのブラウザに保存されます。</p>
+      <button class="primary" type="button" id="join">参加する</button>
+      <div id="collection" hidden>
+        <p id="progress-label" role="status"></p>
+        <progress id="progress" aria-labelledby="progress-label"></progress>
+        <div id="spots"></div>
+      </div>
+      <p id="storage-warning" role="alert" hidden>保存できないため、このページを閉じるか更新すると今回の記録は失われます。</p>
     </section>
     <section class="wrap section" id="first-step" aria-labelledby="first-title">
       <div class="section-head">
@@ -157,7 +175,7 @@
       </div>
       <div class="trial-grid">
         <article class="trial-card main-trial">
-          <p class="kicker">検証仮説</p><h3>居場所をつなぐだけで、<br>次の居場所への入口が生まれるか。</h3><p>中山などの一つの生活圏で始め、運営者と利用者の負担を抑えた接続方法を探る。</p>
+          <p class="kicker">地域への問い</p><h3>居場所をつなぐだけで、<br>次の居場所への入口が生まれるか。</h3><p>中山などの一つの生活圏で始め、運営者と利用者の負担を抑えた接続方法を探る。</p>
           <div class="trial-metrics">
             <div><b>最小実験</b><span>協力の意思がある2〜3か所の情報を整理して紹介し合う。</span></div>
             <div><b>成功基準</b><span>運営者が継続を希望し、利用者に他の居場所を知る・訪れるきっかけが生まれる。</span></div>
@@ -168,7 +186,7 @@
           <p class="kicker">STATUS</p><h3>決まっていること／これから決めること</h3>
           <div class="decision-block"><span class="decision-label defined">構想の基本方針</span><p>9駅を軸に居場所を接続する目的、宇宙つながり共同体、橋本をNode01/HUB（HUB・接点候補）とする構想。</p></div>
           <div class="decision-block"><span class="decision-label future">今後の検討</span><p>施設との連携、情報集約、相互イベント、サードプレイスサミット、事務局・担い手、実証の方法と時期。</p></div>
-          <div class="decision-block"><span class="decision-label fact">確認した外部事実</span><p>神奈川県は2025年12月に橋本駅前の宇宙関連企業交流拠点を開設。施設の利用には所定の条件がある。</p><a href="https://www.pref.kanagawa.jp/osirase/0604/spacevillage/index.html" target="_blank" rel="noopener noreferrer">県の公式案内を確認</a></div>
+          <div class="decision-block"><span class="decision-label fact">橋本の交流拠点</span><p>神奈川県は2025年12月に橋本駅前の宇宙関連企業交流拠点を開設。施設の利用には所定の条件がある。</p><a href="https://www.pref.kanagawa.jp/osirase/0604/spacevillage/index.html" target="_blank" rel="noopener noreferrer">県の公式案内を確認</a></div>
         </article>
       </div>
       <div class="closing">
