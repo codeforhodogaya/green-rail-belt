@@ -1,43 +1,4 @@
 'use strict';
-const concepts = {
-  consortium:{
-    status:'共同体構想',code:'宇宙の流れ / CONSORTIUM',title:'宇宙つながり共同体',
-    lead:'Space Bridge Consortium. — 宇宙をきっかけに市民団体、教育、地域などの人と活動をつなぐ構想。',
-    body:'宇宙データや宇宙をめぐる問いを、地上の暮らしや文化、産業、学びに接続する。NASA Space Apps Challengeへの参加・運営などを共同体の活動の一つとして位置づけ、継続的な交流の機会とする構想。',
-    relation:'宇宙の交流・学びを継続する接点として、橋本のKANAGAWA Space Villageとの関わりを構想している。施設との公式な連携は未確定。'
-  },
-  hub:{
-    destination:'ミウィ橋本 相模原市緑区',
-    status:'既存施設＋接点構想',code:'SPACE × COMMUNITY / NODE01',title:'KANAGAWA Space Village',
-    lead:'神奈川県が2025年12月23日に開設した宇宙関連企業等の交流拠点。橋本駅前のミウィ橋本2階にある。',
-    body:'県の拠点は、宇宙関連企業・団体等の交流と共創を促進する施設。GREEN RAIL BELTでは接点のNode01/HUB、宇宙つながり共同体では宇宙関連の活動の接点候補という位置づけ。施設利用や連携の可能性は運営側と確認する必要がある。',
-    relation:'二つの構想の交差点。宇宙関連活動と地域の居場所ネットワークを、橋本でつなぐ構想。県の承認・協定・利用確定を示すものではない。',
-    source:['神奈川県公式案内（利用対象・登録条件等）','https://www.pref.kanagawa.jp/osirase/0604/spacevillage/index.html']
-  },
-  origin:{
-    status:'構想の原点',code:'地域の流れ / 2018',title:'GREEN LABEL',
-    lead:'2018年のGREEN LABEL「一帯一路構想」が、GREEN RAIL BELTの原点。',
-    body:'鉄道沿線を軸に地域を捉え、離れたサードプレイスと生活圏を関係づける考え方を、居場所づくりの視点から再構成する。',
-    relation:'GREEN RAIL BELTでは橋本から関内までの9駅のネットワークに焦点を当てる。'
-  },
-  belt:{
-    status:'地域ネットワーク構想',code:'地域の流れ / NETWORK',title:'GREEN RAIL BELT',
-    lead:'沿線の既存・新設の居場所を、9駅を軸にネットワーク化する構想。',
-    body:'暮らしの中にある居場所、そこで活動する人、そして地域間の回遊。施設の新設を前提とせず、既存の場所の発見・可視化・緩やかな接続を重視する。',
-    relation:'GREEN LABELの一帯一路構想をもとに、沿線の居場所と人のつながりに焦点を当てた構想。HUBである橋本のNode01で宇宙の構想との接点を持つ。'
-  }
-};
-const stations = [
-  {name:'橋本',role:'Node01 / HUB構想'},
-  {name:'町田',role:'地域ノード候補'},
-  {name:'長津田',role:'地域ノード候補'},
-  {name:'十日市場',role:'地域ノード候補'},
-  {name:'中山',role:'実証候補'},
-  {name:'小机',role:'地域ノード候補'},
-  {name:'新横浜',role:'地域ノード候補'},
-  {name:'横浜',role:'地域ノード候補'},
-  {name:'関内',role:'起点ノード'}
-];
 const linearStation={name:'神奈川県駅',line:'リニア中央新幹線',status:'建設中'};
 const stationBasics = {
   橋本: {"area": "神奈川県相模原市緑区", "lines": `JR横浜線・相模線、京王相模原線。${linearStation.status}（乗換不可）：${linearStation.line}「${linearStation.name}（仮称）」`, construction:linearStation, "sources": [["JR東日本・所在地資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]},
@@ -50,6 +11,7 @@ const stationBasics = {
   横浜: {"area": "神奈川県横浜市西区", "lines": "JR東海道線・横須賀線・京浜東北線・根岸線・湘南新宿ライン（横浜線・上野東京ライン直通あり）、東急東横線、京急本線、相鉄本線、横浜市営地下鉄ブルーライン、みなとみらい線", "sources": [["JR東日本・駅情報", "https://www.jreast.co.jp/estation/station/info.aspx?StationCD=1638"]]},
   関内: {"area": "神奈川県横浜市中区", "lines": "JR根岸線（京浜東北線・横浜線直通あり）、横浜市営地下鉄ブルーライン", "sources": [["JR東日本・所在地資料", "https://www.jreast.co.jp/id/company/csr/barrier_free/pdf/barrier_free2022_station.pdf#page=9"]]}
 };
+const stations = Object.keys(stationBasics);
 const cafeDetails = {
   yorimichi: {
     name:'コミュニティカフェより道', area:'橋本駅', stations:[0],
@@ -116,22 +78,18 @@ function cafesAt(index) {
   return Object.keys(cafeDetails).filter(id=>cafeDetails[id].stations.includes(index));
 }
 function cafeLines(cafe) {
-  return cafe.stations.map(index=>stationLines(stations[index].name)).join(' ／ ');
+  return cafe.stations.map(index=>stationLines(stations[index])).join(' ／ ');
 }
 function cafeLabel(cafe) {
   return cafe.stations.length>1 ? cafe.area+'の'+cafe.name : cafe.name;
 }
 const $ = (id) => document.getElementById(id);
-const conceptButtons = Array.from(document.querySelectorAll('[data-concept]'));
 const stationButtons = Array.from(document.querySelectorAll('[data-station]'));
 const mapPoints = Array.from(document.querySelectorAll('[data-map-node]'));
-const mapSpecial = {
-  'tokaido-shinagawa':{name:'品川',code:'東海道新幹線',description:'新横浜・新大阪を結ぶ東海道新幹線の駅。リニア中央新幹線の品川駅と接続する計画。',color:'#66b9ff'},
-  'tokaido-shinosaka':{name:'新大阪',code:'東海道新幹線',description:'新横浜・品川とつながる東海道新幹線の駅。将来のリニアとの接続を概念図に表示。',color:'#66b9ff'},
-  space:{name:'宇宙つながり共同体',code:'SPACE / CONSORTIUM',description:'宇宙を通じて人と活動をつなぐ構想。橋本HUBと接続する。',color:'#c8dde0',href:'#story',link:'共同体の詳細を見る'},
-  shinagawa:{name:'品川',code:'リニア中央新幹線（計画）',description:'品川から神奈川県駅（仮称）を経由する広域鉄道の計画路線。',color:'#f0b971'},
-  kanagawa:{name:'神奈川県駅（仮称）',code:'リニア中央新幹線（計画）',description:'橋本駅に近接する計画駅。広域交通とGREEN RAIL BELTの接点となる可能性。',color:'#f0b971',href:'#route',link:'橋本HUBの詳細を見る'},
-  shinosaka:{name:'新大阪',code:'リニア中央新幹線（計画）',description:'将来の大阪側の接続先として描いた構想上の地点。中間駅は省略。',color:'#f0b971'}
+const spaceInfo = {
+  name:'宇宙つながり共同体', code:'Space Bridge Consortium',
+  description:'宇宙のデータと暮らしの関わりを、地域の人たちと学ぶことを目指しています。',
+  color:'#356679', href:'#story', link:'共同体の紹介を見る'
 };
 function renderActions(container,key,destination) {
   container.replaceChildren();
@@ -143,12 +101,12 @@ function renderActions(container,key,destination) {
     route.rel='noopener noreferrer';
     container.append(route);
   }
-  if(!key) return;
   const back=document.createElement('a');
   back.href='#interactive-map';
   back.textContent='INTERACTIVE MAP';
   back.addEventListener('click',event=>{
     event.preventDefault();
+    if(key.startsWith('station-')) selectStation(Number(key.slice(8)),false);
     renderMapSelection(key);
     const point=mapPoints.find(node=>node.dataset.mapNode===key);
     point.focus({preventScroll:true});
@@ -162,7 +120,7 @@ function renderMapSelection(key) {
   const cafe=key.startsWith('cafe-')?cafeDetails[key.slice(5)]:null;
   const index=key.startsWith('station-')?Number(key.slice(8)):null;
   const station=stations[index];
-  let data=mapSpecial[key];
+  let data=key==='space'?spaceInfo:null;
   if(cafe){
     data={
       name:cafe.name, code:cafe.area,
@@ -171,11 +129,10 @@ function renderMapSelection(key) {
     };
   }else if(station){
     const names=cafesAt(index).map(id=>cafeLabel(cafeDetails[id]));
-    const description=stationBasics[station.name].area+'。';
     data={
-      name:station.name,
-      code:'NODE '+String(index+1).padStart(2,'0')+' / '+(index===0?'HUB構想':index===4?'実証候補':index===8?'起点':'地域ノード候補'),
-      description:description+(names.length?' '+names.join('、')+'を紹介しています。':''),
+      name:stationNumber(index)+' '+station,
+      code:stationBasics[station].area,
+      description:names.length ? names.join('、')+'を紹介しています。' : '',
       color:'#207254',href:'#route',link:'駅の詳細を見る'
     };
   }
@@ -190,14 +147,15 @@ function renderMapSelection(key) {
   const area=$('map-area');area.setAttribute('transform','translate('+point.dataset.x+' '+point.dataset.y+')');area.style.color=data.color;
   $('map-selection-name').textContent=data.name;
   $('map-selection-code').textContent=data.code;
+  $('map-selection-description').hidden=!data.description;
   $('map-selection-description').textContent=data.description;
   const link=$('map-selection-link');
   link.onclick=()=>{
     if(station) selectStation(index,false);
     if(cafe) selectMapPoint(key);
-    if(key==='space') selectConcept('consortium',false);
-  };link.hidden=!data.href;
-  if(data.href){link.setAttribute('href',data.href);link.textContent=data.link;}
+  };
+  link.href=data.href;
+  link.textContent=data.link;
 }
 function selectMapPoint(key){
   if(key.startsWith('cafe-')){
@@ -211,34 +169,18 @@ function selectMapPoint(key){
     return;
   }
   if(key.startsWith('station-')){
-    const index=Number(key.slice(8));
-    selectStation(index,false);
-    if(index===0)selectConcept('hub',false);
+    selectStation(Number(key.slice(8)));
+    $('route').scrollIntoView({behavior:'instant',block:'start'});
   }else if(key==='space'){
-    selectConcept('consortium',false);
-  }else if(key==='kanagawa'){
-    selectStation(0,false);
-    selectConcept('hub',false);
+    renderMapSelection(key);
+    $('story').scrollIntoView({behavior:'instant',block:'start'});
   }
-  renderMapSelection(key);
-  if(key.startsWith('station-'))$('route').scrollIntoView({behavior:'instant',block:'start'});
 }
 
-function selectConcept(key,syncMap=true) {
-  const item=concepts[key]; if (!item) return;
-  conceptButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.concept===key)));
-  $('concept-status').textContent=item.status;
-  $('concept-code').textContent=item.code;
-  $('concept-title').textContent=item.title;
-  $('concept-lead').textContent=item.lead;
-  $('concept-body').textContent=item.body;
-  $('concept-relation').textContent=item.relation;
-  const source=$('concept-source'); source.replaceChildren();
-  if(item.source){const link=document.createElement('a');link.textContent=item.source[0];link.href=item.source[1];link.target='_blank';link.rel='noopener noreferrer';link.className='source-link';source.append(link);}
-  renderActions($('concept-actions'),key==='hub'?'station-0':key==='consortium'?'space':null,item.destination);
-  if(syncMap&&key==='consortium')renderMapSelection('space');
-  if(syncMap&&key==='hub'){selectStation(0,false);renderMapSelection('station-0');}
+function stationNumber(index) {
+  return String(index+1).padStart(2,'0');
 }
+
 function renderSources(id,sources){const box=$(id);box.replaceChildren();sources.forEach(([label,url])=>{const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);});}
 function renderStationFacts(name) {
   const info=stationBasics[name];
@@ -265,12 +207,12 @@ function renderCafe(id) {
 }
 
 function selectStation(index,syncMap=true,cafeId) {
-  const item=stations[index]; if (!item) return;
+  const name=stations[index]; if (!name) return;
   stationButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.station)===index)));
-  $('station-code').textContent='NODE '+String(index+1).padStart(2,'0');
-  $('station-name').textContent=item.name;renderStationFacts(item.name);
-  renderActions($('station-actions'),'station-'+index,stationBasics[item.name].area+' '+item.name+'駅');
-  $('station-role').textContent=item.role;
+  $('station-code').textContent=stationNumber(index);
+  $('station-name').textContent=name;
+  renderStationFacts(name);
+  renderActions($('station-actions'),'station-'+index,stationBasics[name].area+' '+name+'駅');
   const ids=cafesAt(index);
   const places=$('station-place');
   places.hidden=!ids.length;
@@ -284,10 +226,9 @@ function selectStation(index,syncMap=true,cafeId) {
     places.append(button);
   });
   renderCafe(cafeId||ids[0]);
-  $('hub-link').hidden=item.name!=='橋本';
+  $('village-link').hidden=name!=='橋本';
   if(syncMap)renderMapSelection('station-'+index);
 }
-conceptButtons.forEach(btn=>btn.addEventListener('click',()=>selectConcept(btn.dataset.concept)));
 // 地図の乗り換え表示では、横浜線本線と直通の注記を除いて改行する。
 function mapTransferRows(name){
   const {lines,construction}=stationBasics[name];
@@ -330,7 +271,7 @@ mapPoints.forEach(point=>{
   const key=point.dataset.mapNode;
   const cafe=key.startsWith('cafe-')?cafeDetails[key.slice(5)]:null;
   if(cafe||key.startsWith('station-')){
-    const name=cafe?null:stations[Number(key.slice(8))].name;
+    const name=cafe?null:stations[Number(key.slice(8))];
     const lines=cafe?cafeLines(cafe):stationLines(name);
     if(!cafe) addMapTransfers(point,name);
     point.querySelector('title').textContent+='｜'+lines;
@@ -342,13 +283,8 @@ mapPoints.forEach(point=>{
   });
 });
 
-$('hub-link').addEventListener('click',()=>{
-  selectConcept('hub');
-  const hubButton=conceptButtons.find(btn=>btn.dataset.concept==='hub');
-  hubButton.focus({preventScroll:true});
-  $('story').scrollIntoView({behavior:'instant',block:'start'});
-});
-selectConcept('consortium',false);
+renderActions($('story-actions'),'space');
+renderActions($('village-actions'),'station-0','ミウィ橋本 相模原市緑区');
 selectStation(4);
 
 // The fragment also targets the static list when JavaScript is unavailable.

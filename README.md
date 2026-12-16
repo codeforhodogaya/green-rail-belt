@@ -42,7 +42,7 @@ news.json に location（cafeDetails の名称、KANAGAWA Space Village、また
 
 - app.js の cafeDetails に名称、エリア、関連駅、紹介文、住所、出典を記載します。営業時間や運営者は確認できた場合に追加します。stations は橋本を 0 とする駅番号の配列です。霧が丘のように複数の駅から参照する場合もサードプレイスは1件にまとめます。
 - index.html の一覧の data-cafe と地図の data-map-node（cafe- に続く部分）に同じ ID を使います。地図の表示名、読み上げラベル、件数も確認します。
-- map-coordinates.json の cafes は表示名、緯度、経度、駅の配列番号（複数の場合は配列）、ラベルの X、Y の順です。地図を変更した場合は SVG と area-map.png の両方を更新します。
+- map-coordinates.json の cafes は表示名、緯度、経度、駅の配列番号（複数の場合は配列）、ラベルの X、Y の順です。地図を変更した場合は SVG と area-map.png の両方を更新します。乗り換え表示の描画後、選択表示（#map-area と aria-pressed）を外して #hero-map を 1200×990、倍率2で書き出し、画像と原寸リンクの v を揃えて更新します。
 
 ## ローカル確認
 
@@ -52,11 +52,12 @@ green-rail-belt ディレクトリの親で次のコマンドを実行し、http
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Chromium の 1440×900 と 390×844（タッチ操作のエミュレーション）で、構想4項目、9駅、サードプレイス8件、SPACE、橋本からの構想への移動、概略地図の展開を確認します。
+Chromium の 1440×900 と 390×844（タッチ操作のエミュレーション）で、9駅、サードプレイス8件、SPACE から宇宙つながり共同体への移動、橋本から KANAGAWA Space Village への移動、概略地図の展開を確認します。
 
 ## ポータルの設定
 
-- 経路は renderActions で Google マップの目的地を指定します。駅は stationBasics の所在地と駅名、サードプレイスは cafeDetails の住所、KANAGAWA Space Village は concepts.hub.destination の入居施設を使用します。
+- 経路は renderActions で Google マップの目的地を指定します。駅は stationBasics の所在地と駅名、サードプレイスは cafeDetails の住所、KANAGAWA Space Village は ミウィ橋本を使用します。
+- stationBasics の記載順が駅一覧と地図の番号に対応します。座標資料、駅一覧、地図と同じ順に保ちます。
 - 路線の照合資料は [TrainLCD StationAPI の駅・路線データ](https://github.com/TrainLCD/StationAPI/tree/bc5c30c26e8ddf0efb7c82a4749cb3d2dd974560/data) です。十日市場と小机は横浜線のみです。橋本付近の建設中の駅は営業路線とは区別しています。
 
 更新後は `node --check app.js && node validate.cjs` で構文と初期表示の一致を確認します。
