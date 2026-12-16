@@ -332,7 +332,8 @@ selectStation(4);
 async function loadNews(){
   const filter=$('news-filter');
   const list=$('news-list');
-  const locations=['サイト更新','KANAGAWA Space Village',...Object.values(cafeDetails).map(cafe=>cafe.name)];
+  const cafeNames=Object.values(cafeDetails).map(cafe=>cafe.name);
+  const locations=['サイト更新','KANAGAWA Space Village',...cafeNames];
   for(const name of locations) filter.add(new Option(name,name));
 
   function isPublishable(item){
@@ -343,6 +344,25 @@ async function loadNews(){
       return ['https:','http:'].includes(new URL(item.sourceUrl).protocol)
         && new Date(item.date).toISOString().slice(0,10)===item.date;
     } catch { return false; }
+  }
+
+  function renderLatestCafeNews(items){
+    const latest=$('cafe-news-list');
+    const remaining=new Set(cafeNames);
+    // 公開条件を満たす日付降順の一覧から、各店の最初の1件を掲載する。
+    for(const item of items){
+      if(!remaining.delete(item.location)) continue;
+      const row=document.createElement('li');
+      const time=document.createElement('time');
+      time.dateTime=item.date;
+      time.textContent=item.date;
+      const link=document.createElement('a');
+      link.href=item.sourceUrl;
+      link.textContent=item.title+'（出典：'+(item.sourceName || new URL(item.sourceUrl).hostname)+'）';
+      row.append(time,item.location,link);
+      latest.append(row);
+    }
+    $('cafe-news').hidden=!latest.childElementCount;
   }
 
   function render(items){
@@ -373,6 +393,7 @@ async function loadNews(){
     const response=await fetch('news.json');
     if(!response.ok) throw new Error(response.status);
     const items=(await response.json()).filter(isPublishable).sort((a,b)=>b.date.localeCompare(a.date));
+    renderLatestCafeNews(items);
     filter.addEventListener('change',()=>render(items));
     render(items);
   } catch {

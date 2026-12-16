@@ -88,6 +88,12 @@ html{scroll-behavior:auto}.geo-scroll{scroll-behavior:auto}.map-point .map-dot{a
 .station-place{display:flex;flex-wrap:wrap;gap:8px 18px}
 
 #news{padding-bottom:0}
+#cafe-news{margin-bottom:28px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f5faf6}
+#cafe-news ul{list-style:none;padding:0;margin:10px 0 0}
+#cafe-news li{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 0;font-weight:700;overflow-wrap:anywhere}
+#cafe-news li+li{border-top:1px solid var(--line)}
+#cafe-news time,#cafe-news a{color:#246346}
+#cafe-news a{text-decoration:underline;text-underline-offset:3px}
 #news label{max-width:100%;font-size:.9rem;font-weight:700}
 #news-filter{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #86a996;border-radius:8px;color:var(--ink);background:white;font-size:1rem}
 #news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow-wrap:anywhere}
